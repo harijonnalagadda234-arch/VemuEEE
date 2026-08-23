@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+
 from dotenv import load_dotenv
 
 
@@ -46,6 +47,23 @@ ALLOWED_HOSTS = [
     "localhost",
 ]
 
+RENDER_HOST = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+
+if RENDER_HOST:
+    ALLOWED_HOSTS.append(RENDER_HOST)
+
+
+# =========================================================
+# CSRF TRUSTED ORIGINS
+# =========================================================
+
+CSRF_TRUSTED_ORIGINS = []
+
+RENDER_URL = os.getenv("RENDER_EXTERNAL_URL")
+
+if RENDER_URL:
+    CSRF_TRUSTED_ORIGINS.append(RENDER_URL)
+
 
 # =========================================================
 # INSTALLED APPS
@@ -85,7 +103,7 @@ MIDDLEWARE = [
 
     "django.middleware.security.SecurityMiddleware",
 
-    # Static files
+    # WhiteNoise
     "whitenoise.middleware.WhiteNoiseMiddleware",
 
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -149,47 +167,89 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 
 # =========================================================
-# DATABASE - MYSQL
+# DATABASE
+#
+# LOCAL:
+#       MySQL
+#
+# RENDER:
+#       PostgreSQL
+#
+# Render automatically provides DATABASE_URL.
 # =========================================================
 
-DATABASES = {
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-    "default": {
 
-        "ENGINE": "django.db.backends.mysql",
+if DATABASE_URL:
 
-        "NAME": os.getenv(
-            "DB_NAME",
-            "vemueee"
-        ),
+    # =====================================================
+    # RENDER - POSTGRESQL
+    # =====================================================
 
-        "USER": os.getenv(
-            "DB_USER",
-            "root"
-        ),
+    import dj_database_url
 
-        "PASSWORD": os.getenv(
-            "DB_PASSWORD",
-            ""
-        ),
+    DATABASES = {
 
-        "HOST": os.getenv(
-            "DB_HOST",
-            "127.0.0.1"
-        ),
+        "default": dj_database_url.parse(
 
-        "PORT": os.getenv(
-            "DB_PORT",
-            "3306"
-        ),
+            DATABASE_URL,
 
-        "OPTIONS": {
+            conn_max_age=600,
 
-            "charset": "utf8mb4",
+            ssl_require=True,
 
-        },
+        )
+
     }
-}
+
+
+else:
+
+    # =====================================================
+    # LOCAL - MYSQL
+    # =====================================================
+
+    DATABASES = {
+
+        "default": {
+
+            "ENGINE": "django.db.backends.mysql",
+
+            "NAME": os.getenv(
+                "DB_NAME",
+                "vemueee"
+            ),
+
+            "USER": os.getenv(
+                "DB_USER",
+                "root"
+            ),
+
+            "PASSWORD": os.getenv(
+                "DB_PASSWORD",
+                ""
+            ),
+
+            "HOST": os.getenv(
+                "DB_HOST",
+                "127.0.0.1"
+            ),
+
+            "PORT": os.getenv(
+                "DB_PORT",
+                "3306"
+            ),
+
+            "OPTIONS": {
+
+                "charset": "utf8mb4",
+
+            },
+
+        }
+
+    }
 
 
 # =========================================================
@@ -266,13 +326,11 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 STATIC_URL = "/static/"
 
-
 STATICFILES_DIRS = [
 
     BASE_DIR / "static",
 
 ]
-
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
