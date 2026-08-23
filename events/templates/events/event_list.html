@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}
+Functions & Seminars | VemuEEE
+{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <div>
+
+        <p class="eyebrow">
+            Vemu Institute of Technology • EEE
+        </p>
+
+        <h1>
+            Functions & Seminars
+        </h1>
+
+        <p class="muted">
+            Manage college functions, seminars and workshops
+        </p>
+
+    </div>
+
+    <div class="hero-badge">
+        Events
+    </div>
+
+</div>
+
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="alert">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+
+<div class="card">
+
+    <div
+        style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:20px;
+        "
+    >
+
+        <h2>
+            Events
+        </h2>
+
+        <a
+            href="{% url 'add_event' %}"
+            class="btn"
+        >
+            + Add Event
+        </a>
+
+    </div>
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Title</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Venue</th>
+                <th>Organizer</th>
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for event in events %}
+
+            <tr>
+
+                <td>
+                    {{ event.title }}
+                </td>
+
+                <td>
+                    {{ event.get_event_type_display }}
+                </td>
+
+                <td>
+                    {{ event.event_date|date:"d-m-Y" }}
+                </td>
+
+                <td>
+
+                    {{ event.start_time|time:"H:i" }}
+
+                    {% if event.end_time %}
+                        -
+                        {{ event.end_time|time:"H:i" }}
+                    {% endif %}
+
+                </td>
+
+                <td>
+                    {{ event.venue }}
+                </td>
+
+                <td>
+                    {{ event.organizer|default:"—" }}
+                </td>
+
+                <td>
+
+                    <a href="{% url 'edit_event' event.id %}">
+                        Edit
+                    </a>
+
+                    |
+
+                    <a href="{% url 'delete_event' event.id %}">
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="7">
+                    No events available.
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

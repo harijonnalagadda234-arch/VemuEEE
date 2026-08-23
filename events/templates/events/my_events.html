@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}
+Functions & Seminars | VemuEEE
+{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <div>
+
+        <p class="eyebrow">
+            Vemu Institute of Technology • EEE
+        </p>
+
+        <h1>
+            Functions & Seminars
+        </h1>
+
+        <p class="muted">
+            Upcoming college events
+        </p>
+
+    </div>
+
+    <div class="hero-badge">
+        Student
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <h2>
+        Upcoming Events
+    </h2>
+
+
+    <div class="grid-2">
+
+        {% for event in events %}
+
+        <div class="card">
+
+            {% if event.image %}
+
+                <img
+                    src="{{ event.image.url }}"
+                    alt="{{ event.title }}"
+                    style="
+                    width:100%;
+                    max-height:220px;
+                    object-fit:cover;
+                    border-radius:10px;
+                    "
+                >
+
+            {% endif %}
+
+
+            <h2>
+                {{ event.title }}
+            </h2>
+
+
+            <p>
+
+                <b>Type:</b>
+
+                {{ event.get_event_type_display }}
+
+            </p>
+
+
+            <p>
+
+                <b>Date:</b>
+
+                {{ event.event_date|date:"d-m-Y" }}
+
+            </p>
+
+
+            <p>
+
+                <b>Time:</b>
+
+                {{ event.start_time|time:"H:i" }}
+
+                {% if event.end_time %}
+
+                    -
+                    {{ event.end_time|time:"H:i" }}
+
+                {% endif %}
+
+            </p>
+
+
+            <p>
+
+                <b>Venue:</b>
+
+                {{ event.venue }}
+
+            </p>
+
+
+            {% if event.organizer %}
+
+                <p>
+
+                    <b>Organizer:</b>
+
+                    {{ event.organizer }}
+
+                </p>
+
+            {% endif %}
+
+
+            {% if event.description %}
+
+                <p>
+
+                    {{ event.description }}
+
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        {% empty %}
+
+        <div class="card">
+
+            <h3>
+                No upcoming events.
+            </h3>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

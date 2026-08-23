@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}
+Faculty Assignments | VemuEEE
+{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <div>
+
+        <p class="eyebrow">
+            Vemu Institute of Technology • EEE
+        </p>
+
+        <h1>
+            Faculty Assignments
+        </h1>
+
+        <p class="muted">
+            Manage your assignments
+        </p>
+
+    </div>
+
+    <div class="hero-badge">
+        Faculty
+    </div>
+
+</div>
+
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="alert">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+
+<div class="card">
+
+    <div
+        style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:20px;
+        "
+    >
+
+        <h2>
+            My Assignments
+        </h2>
+
+        <a
+            href="{% url 'create_assignment' %}"
+            class="btn"
+        >
+            + Create Assignment
+        </a>
+
+    </div>
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Subject</th>
+
+                <th>Title</th>
+
+                <th>Year</th>
+
+                <th>Deadline</th>
+
+                <th>Max Marks</th>
+
+                <th>Reference PDF</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for assignment in assignments %}
+
+            <tr>
+
+                <td>
+                    {{ assignment.subject.name }}
+                </td>
+
+                <td>
+                    {{ assignment.title }}
+                </td>
+
+                <td>
+                    {{ assignment.year }}
+                </td>
+
+                <td>
+                    {{ assignment.deadline|date:"d-m-Y H:i" }}
+                </td>
+
+                <td>
+                    {{ assignment.max_marks }}
+                </td>
+
+                <td>
+
+                    {% if assignment.reference_file %}
+
+                        <a
+                            href="{{ assignment.reference_file.url }}"
+                            target="_blank"
+                        >
+                            📄 View PDF
+                        </a>
+
+                    {% else %}
+
+                        No PDF
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="6">
+
+                    No assignments created yet.
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

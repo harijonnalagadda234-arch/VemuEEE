@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}
+Notifications | VemuEEE
+{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <div>
+
+        <p class="eyebrow">
+            Vemu Institute of Technology • EEE
+        </p>
+
+        <h1>
+            Notifications
+        </h1>
+
+        <p class="muted">
+            Your latest notifications
+        </p>
+
+    </div>
+
+    <div class="hero-badge">
+        🔔 Notifications
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:20px;
+    ">
+
+        <h2>
+            My Notifications
+        </h2>
+
+        <a
+            href="{% url 'mark_all_read' %}"
+            class="btn"
+        >
+            Mark All Read
+        </a>
+
+    </div>
+
+
+    {% for notification in notifications %}
+
+        <div
+            class="card"
+            style="
+            margin-bottom:15px;
+            {% if not notification.is_read %}
+            border-left:4px solid;
+            {% endif %}
+            "
+        >
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+            ">
+
+                <h3>
+                    {{ notification.title }}
+                </h3>
+
+                {% if not notification.is_read %}
+
+                    <span class="badge warning">
+                        New
+                    </span>
+
+                {% else %}
+
+                    <span class="badge success">
+                        Read
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <p>
+                {{ notification.message }}
+            </p>
+
+
+            <small>
+                {{ notification.get_notification_type_display }}
+                •
+                {{ notification.created_at|date:"d-m-Y H:i" }}
+            </small>
+
+
+            {% if not notification.is_read %}
+
+                <p>
+
+                    <a
+                        href="{% url 'mark_notification_read' notification.id %}"
+                    >
+                        Mark as read
+                    </a>
+
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+    {% empty %}
+
+        <div class="card">
+
+            <h3>
+                No notifications.
+            </h3>
+
+            <p class="muted">
+                You don't have any notifications yet.
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

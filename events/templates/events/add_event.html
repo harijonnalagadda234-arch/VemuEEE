@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Event | VemuEEE
+{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <div>
+
+        <p class="eyebrow">
+            Vemu Institute of Technology • EEE
+        </p>
+
+        <h1>
+            Add Function / Seminar
+        </h1>
+
+        <p class="muted">
+            Create a new college event
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <h2>
+        Event Details
+    </h2>
+
+
+    <form
+        method="post"
+        enctype="multipart/form-data"
+    >
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+
+        <button
+            type="submit"
+            class="btn"
+        >
+            Save Event
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

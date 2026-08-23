@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}
+Issued Books | VemuEEE
+{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <div>
+
+        <p class="eyebrow">
+            Vemu Institute of Technology • EEE
+        </p>
+
+        <h1>
+            Issued Books
+        </h1>
+
+        <p class="muted">
+            Manage all issued library books
+        </p>
+
+    </div>
+
+    <div class="hero-badge">
+        Library
+    </div>
+
+</div>
+
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="alert">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+
+<div class="card">
+
+    <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:20px;
+    ">
+
+        <h2>
+            Book Issues
+        </h2>
+
+        <a
+            href="/library/"
+            class="btn"
+        >
+            ← Library
+        </a>
+
+    </div>
+
+
+    <div style="overflow-x:auto;">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Book</th>
+                    <th>Student</th>
+                    <th>Issued Date</th>
+                    <th>Due Date</th>
+                    <th>Issued By</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for issue in issues %}
+
+                <tr>
+
+                    <td>
+                        {% if issue.book %}
+                            {{ issue.book.title }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+
+                    <td>
+                        {% if issue.student %}
+                            {{ issue.student }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+
+                    <td>
+                        {% if issue.issued_at %}
+                            {{ issue.issued_at|date:"d-m-Y" }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+
+                    <td>
+                        {% if issue.due_date %}
+                            {{ issue.due_date|date:"d-m-Y" }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+
+                    <td>
+                        {% if issue.issued_by %}
+                            {{ issue.issued_by }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+
+                    <td>
+
+                        {% if issue.returned_at %}
+
+                            <span class="badge success">
+                                Returned
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge warning">
+                                Issued
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="6">
+                        No books have been issued yet.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

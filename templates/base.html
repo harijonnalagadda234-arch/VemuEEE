@@ -1,0 +1,353 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+            VemuEEE
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+     ===================================================== -->
+
+<nav class="vemu-navbar">
+
+
+    <!-- BRAND -->
+
+    <a
+        href="{% url 'dashboard' %}"
+        class="vemu-brand"
+    >
+        Vemu<span>EEE</span>
+    </a>
+
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="vemu-nav-right">
+
+
+        <!-- USERNAME -->
+
+        <span class="vemu-user">
+
+            {{ request.user.username }}
+
+        </span>
+
+
+
+        <!-- THREE DOT BUTTON -->
+
+        <button
+            type="button"
+            class="vemu-menu-btn"
+            onclick="toggleVemuMenu(event)"
+            aria-label="Open menu"
+        >
+            ⋮
+        </button>
+
+
+
+        <!-- =================================================
+             DROPDOWN MENU
+             ================================================= -->
+
+        <div
+            id="vemuMenu"
+            class="vemu-dropdown"
+        >
+
+
+            <!-- USER INFO -->
+
+            <div class="vemu-menu-header">
+
+                <strong>
+
+                    {{ request.user.get_full_name|default:request.user.username }}
+
+                </strong>
+
+                <small>
+
+                    {{ request.user.get_role_display }}
+
+                </small>
+
+            </div>
+
+
+
+            <!-- DASHBOARD -->
+
+            <a href="{% url 'dashboard' %}">
+                🏠 Dashboard
+            </a>
+
+
+
+            <!-- =================================================
+                 STUDENT MENU
+                 ================================================= -->
+
+            {% if request.user.role == "STUDENT" %}
+
+                <a href="{% url 'my_attendance' %}">
+                    📊 Attendance
+                </a>
+
+                <a href="{% url 'student_marks' %}">
+                    📝 Marks
+                </a>
+
+                <a href="{% url 'student_assignments' %}">
+                    📚 Assignments
+                </a>
+
+                <a href="{% url 'my_library' %}">
+                    📖 Library
+                </a>
+
+                <a href="{% url 'my_timetable' %}">
+                    🕐 Timetable
+                </a>
+
+                <a href="{% url 'my_events' %}">
+                    🎓 Functions & Seminars
+                </a>
+
+                <a href="{% url 'my_notifications' %}">
+                    🔔 Notifications
+                </a>
+
+
+            <!-- =================================================
+                 FACULTY MENU
+                 ================================================= -->
+
+            {% elif request.user.role == "FACULTY" %}
+
+                <a href="{% url 'mark_attendance' %}">
+                    📊 Mark Attendance
+                </a>
+
+                <a href="{% url 'enter_marks' %}">
+                    📝 Enter Marks
+                </a>
+
+                <a href="{% url 'faculty_assignments' %}">
+                    📚 Assignments
+                </a>
+
+                <a href="{% url 'book_list' %}">
+                    📖 Library
+                </a>
+
+                <a href="{% url 'timetable_list' %}">
+                    🕐 Timetable
+                </a>
+
+                <a href="{% url 'event_list' %}">
+                    🎓 Functions & Seminars
+                </a>
+
+                <a href="{% url 'notification_list' %}">
+                    🔔 Notifications
+                </a>
+
+
+            <!-- =================================================
+                 ADMIN MENU
+                 ================================================= -->
+
+            {% elif request.user.role == "ADMIN" %}
+
+                <a href="/admin/">
+                    ⚙️ Admin Panel
+                </a>
+
+                <a href="{% url 'book_list' %}">
+                    📖 Library
+                </a>
+
+                <a href="{% url 'timetable_list' %}">
+                    🕐 Timetable
+                </a>
+
+                <a href="{% url 'event_list' %}">
+                    🎓 Functions & Seminars
+                </a>
+
+                <a href="{% url 'notification_list' %}">
+                    🔔 Notifications
+                </a>
+
+            {% endif %}
+
+
+
+            <!-- DIVIDER -->
+
+            <div class="vemu-divider"></div>
+
+
+
+            <!-- LOGOUT -->
+
+            <form
+                method="post"
+                action="{% url 'logout' %}"
+                class="vemu-logout"
+            >
+
+                {% csrf_token %}
+
+                <button type="submit">
+                    🚪 Logout
+                </button>
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+     ===================================================== -->
+
+<main class="container">
+
+
+    <!-- MESSAGES -->
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div
+                class="
+                    alert
+
+                    {% if message.tags == 'success' %}
+                        alert-success
+
+                    {% elif message.tags == 'error' %}
+                        alert-danger
+
+                    {% else %}
+                        alert-warning
+                    {% endif %}
+                "
+            >
+
+                {{ message }}
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+
+    <!-- PAGE CONTENT -->
+
+    {% block content %}
+
+    {% endblock %}
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+
+<footer class="footer">
+
+    VemuEEE • Vemu Institute of Technology
+
+</footer>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
+
+<script>
+
+function toggleVemuMenu(event) {
+
+    event.stopPropagation();
+
+    const menu =
+        document.getElementById("vemuMenu");
+
+    menu.classList.toggle("vemu-open");
+
+}
+
+
+document.addEventListener(
+    "click",
+    function(event) {
+
+        const menu =
+            document.getElementById("vemuMenu");
+
+        const button =
+            document.querySelector(".vemu-menu-btn");
+
+
+        if (
+            menu &&
+            button &&
+            !menu.contains(event.target) &&
+            !button.contains(event.target)
+        ) {
+
+            menu.classList.remove("vemu-open");
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

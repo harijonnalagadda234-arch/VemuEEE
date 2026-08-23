@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}
+Send Notification | VemuEEE
+{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <div>
+
+        <p class="eyebrow">
+            Vemu Institute of Technology • EEE
+        </p>
+
+        <h1>
+            Send Notification
+        </h1>
+
+        <p class="muted">
+            Send an announcement
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <h2>
+        Notification Details
+    </h2>
+
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+
+        <button
+            type="submit"
+            class="btn"
+        >
+            Send Notification
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Timetable | VemuEEE
+{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <div>
+
+        <p class="eyebrow">
+            Vemu Institute of Technology • EEE
+        </p>
+
+        <h1>
+            Add Timetable
+        </h1>
+
+        <p class="muted">
+            Create a new timetable entry
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <h2>
+        Timetable Details
+    </h2>
+
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+
+        <button
+            type="submit"
+            class="btn"
+        >
+            Save Timetable
+        </button>
+
+
+    </form>
+
+</div>
+
+{% endblock %}

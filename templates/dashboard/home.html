@@ -1,0 +1,720 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Dashboard | VemuEEE
+{% endblock %}
+
+
+{% block content %}
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+
+<div class="hero">
+
+    <div class="hero-content">
+
+        <p class="eyebrow">
+            VEMU INSTITUTE OF TECHNOLOGY • EEE DEPARTMENT
+        </p>
+
+        <h1>
+            VemuEEE
+            <span>Dashboard</span>
+        </h1>
+
+        <p class="hero-description">
+            Student Academic Management System
+        </p>
+
+        <div class="hero-line"></div>
+
+        <p class="hero-welcome">
+            Welcome back,
+
+            <strong>
+                {{ request.user.get_full_name|default:request.user.username }}
+            </strong>
+        </p>
+
+    </div>
+
+
+    <!-- ROLE -->
+
+    <div class="hero-role">
+
+        <div class="role-icon">
+
+            {% if request.user.profile_photo %}
+
+                <img
+                    src="{{ request.user.profile_photo.url }}"
+                    alt="Profile Photo"
+                    class="hero-profile-photo"
+                >
+
+            {% else %}
+
+                👤
+
+            {% endif %}
+
+        </div>
+
+        <span>
+            Logged in as
+        </span>
+
+        <strong>
+            {{ request.user.get_role_display }}
+        </strong>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     STUDENT STAT CARDS
+     ========================================================= -->
+
+{% if request.user.role == "STUDENT" %}
+
+<div class="stats">
+
+    <!-- ATTENDANCE -->
+
+    <a
+        href="{% url 'my_attendance' %}"
+        class="stat card stat-link"
+    >
+
+        <span>
+            📊 Attendance
+        </span>
+
+        <strong>
+            {{ attendance_percentage }}%
+        </strong>
+
+        <small>
+            {{ present_count }} Present
+            •
+            {{ absent_count }} Absent
+        </small>
+
+    </a>
+
+
+    <!-- MARKS -->
+
+    <a
+        href="{% url 'student_marks' %}"
+        class="stat card stat-link"
+    >
+
+        <span>
+            📝 Marks
+        </span>
+
+        <strong>
+            {{ average_marks }}
+        </strong>
+
+        <small>
+            Academic performance
+        </small>
+
+    </a>
+
+
+    <!-- ASSIGNMENTS -->
+
+    <a
+        href="{% url 'student_assignments' %}"
+        class="stat card stat-link"
+    >
+
+        <span>
+            📚 Assignments
+        </span>
+
+        <strong>
+            {{ assignment_count }}
+        </strong>
+
+        <small>
+            {{ submitted_count }} Submitted
+            •
+            {{ pending_count }} Pending
+        </small>
+
+    </a>
+
+
+    <!-- LIBRARY -->
+
+    <a
+        href="{% url 'my_library' %}"
+        class="stat card stat-link"
+    >
+
+        <span>
+            📖 Library
+        </span>
+
+        <strong>
+            {{ issued_books }}
+        </strong>
+
+        <small>
+            Currently issued
+        </small>
+
+    </a>
+
+</div>
+
+{% endif %}
+
+
+<!-- =========================================================
+     FACULTY STAT CARDS
+     ========================================================= -->
+
+{% if request.user.role == "FACULTY" %}
+
+<div class="stats">
+
+    <!-- ATTENDANCE -->
+
+    <a
+        href="{% url 'mark_attendance' %}"
+        class="stat card stat-link"
+    >
+
+        <span>
+            📊 Attendance
+        </span>
+
+        <strong>
+            {{ attendance_count }}
+        </strong>
+
+        <small>
+            Attendance records
+        </small>
+
+    </a>
+
+
+    <!-- MARKS -->
+
+    <a
+        href="{% url 'enter_marks' %}"
+        class="stat card stat-link"
+    >
+
+        <span>
+            📝 Marks
+        </span>
+
+        <strong>
+            {{ marks_count }}
+        </strong>
+
+        <small>
+            Marks records
+        </small>
+
+    </a>
+
+
+    <!-- ASSIGNMENTS -->
+
+    <a
+        href="{% url 'faculty_assignments' %}"
+        class="stat card stat-link"
+    >
+
+        <span>
+            📚 Assignments
+        </span>
+
+        <strong>
+            {{ assignment_count }}
+        </strong>
+
+        <small>
+            Assignments created
+        </small>
+
+    </a>
+
+
+    <!-- LIBRARY -->
+
+    <a
+        href="{% url 'book_list' %}"
+        class="stat card stat-link"
+    >
+
+        <span>
+            📖 Library
+        </span>
+
+        <strong>
+            {{ issued_books }}
+        </strong>
+
+        <small>
+            Books currently issued
+        </small>
+
+    </a>
+
+</div>
+
+{% endif %}
+
+
+<!-- =========================================================
+     ADMIN STAT CARDS
+     ========================================================= -->
+
+{% if request.user.role == "ADMIN" %}
+
+<div class="stats">
+
+    <!-- ADMIN -->
+
+    <a
+        href="/admin/"
+        class="stat card stat-link"
+    >
+
+        <span>
+            ⚙️ Administration
+        </span>
+
+        <strong>
+            ✓
+        </strong>
+
+        <small>
+            Admin control panel
+        </small>
+
+    </a>
+
+
+    <!-- ATTENDANCE -->
+
+    <div class="stat card">
+
+        <span>
+            📊 Attendance
+        </span>
+
+        <strong>
+            {{ attendance_count }}
+        </strong>
+
+        <small>
+            Total records
+        </small>
+
+    </div>
+
+
+    <!-- MARKS -->
+
+    <div class="stat card">
+
+        <span>
+            📝 Marks
+        </span>
+
+        <strong>
+            {{ marks_count }}
+        </strong>
+
+        <small>
+            Total records
+        </small>
+
+    </div>
+
+
+    <!-- ASSIGNMENTS -->
+
+    <div class="stat card">
+
+        <span>
+            📚 Assignments
+        </span>
+
+        <strong>
+            {{ assignment_count }}
+        </strong>
+
+        <small>
+            Total assignments
+        </small>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- =========================================================
+     MAIN GRID
+     ========================================================= -->
+
+<div class="grid-2">
+
+
+    <!-- =====================================================
+         QUICK ACCESS
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Quick access
+        </h2>
+
+
+        <div class="quick-grid">
+
+
+            {% if request.user.role == "STUDENT" %}
+
+
+                <a href="{% url 'my_attendance' %}">
+                    📊 Attendance
+                </a>
+
+
+                <a href="{% url 'student_marks' %}">
+                    📝 Marks
+                </a>
+
+
+                <a href="{% url 'student_assignments' %}">
+                    📚 Assignments
+                </a>
+
+
+                <a href="{% url 'my_library' %}">
+                    📖 Library
+                </a>
+
+
+                <a href="{% url 'my_timetable' %}">
+                    🕐 Timetable
+                </a>
+
+
+                <a href="{% url 'my_events' %}">
+                    🎓 Functions & Seminars
+                </a>
+
+
+                <a href="{% url 'my_notifications' %}">
+                    🔔 Notifications
+                </a>
+
+
+            {% elif request.user.role == "FACULTY" %}
+
+
+                <a href="{% url 'mark_attendance' %}">
+                    📊 Mark Attendance
+                </a>
+
+
+                <a href="{% url 'enter_marks' %}">
+                    📝 Enter Marks
+                </a>
+
+
+                <a href="{% url 'faculty_assignments' %}">
+                    📚 Assignments
+                </a>
+
+
+                <a href="{% url 'book_list' %}">
+                    📖 Library
+                </a>
+
+
+                <a href="{% url 'timetable_list' %}">
+                    🕐 Timetable
+                </a>
+
+
+                <a href="{% url 'event_list' %}">
+                    🎓 Functions & Seminars
+                </a>
+
+
+                <a href="{% url 'notification_list' %}">
+                    🔔 Notifications
+                </a>
+
+
+            {% else %}
+
+
+                <a href="/admin/">
+                    ⚙️ Admin Panel
+                </a>
+
+
+                <a href="{% url 'faculty_assignments' %}">
+                    📚 Assignments
+                </a>
+
+
+                <a href="{% url 'book_list' %}">
+                    📖 Library
+                </a>
+
+
+                <a href="{% url 'timetable_list' %}">
+                    🕐 Timetable
+                </a>
+
+
+                <a href="{% url 'event_list' %}">
+                    🎓 Functions & Seminars
+                </a>
+
+
+                <a href="{% url 'notification_list' %}">
+                    🔔 Notifications
+                </a>
+
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         ACCOUNT
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Account
+        </h2>
+
+
+        <!-- =================================================
+             PROFILE PHOTO
+             ================================================= -->
+
+        <div class="dashboard-profile">
+
+            {% if request.user.profile_photo %}
+
+                <img
+                    src="{{ request.user.profile_photo.url }}"
+                    alt="Profile Photo"
+                    class="dashboard-profile-photo"
+                >
+
+            {% else %}
+
+                <div class="dashboard-profile-placeholder">
+                    👤
+                </div>
+
+            {% endif %}
+
+
+            <div class="dashboard-profile-name">
+
+                <strong>
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </strong>
+
+                <span>
+                    {{ request.user.get_role_display }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             ACCOUNT DETAILS
+             ================================================= -->
+
+        <div class="account-details">
+
+
+            <p>
+
+                <b>
+                    Name
+                </b>
+
+                <span>
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </span>
+
+            </p>
+
+
+            <p>
+
+                <b>
+                    College email
+                </b>
+
+                <span>
+                    {{ request.user.college_email }}
+                </span>
+
+            </p>
+
+
+            <p>
+
+                <b>
+                    Username
+                </b>
+
+                <span>
+                    {{ request.user.username }}
+                </span>
+
+            </p>
+
+
+            <p>
+
+                <b>
+                    Role
+                </b>
+
+                <span>
+                    {{ request.user.get_role_display }}
+                </span>
+
+            </p>
+
+
+            <p>
+
+                <b>
+                    Status
+                </b>
+
+                <span>
+
+                    {% if request.user.is_approved %}
+
+                        <span class="badge success">
+                            Approved
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge warning">
+                            Pending approval
+                        </span>
+
+                    {% endif %}
+
+                </span>
+
+            </p>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     PROFILE PHOTO CSS
+     ========================================================= -->
+
+<style>
+
+.dashboard-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.dashboard-profile-photo,
+.dashboard-profile-placeholder {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.dashboard-profile-photo {
+    display: block;
+    border: 3px solid #2563eb;
+}
+
+.dashboard-profile-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eff6ff;
+    border: 3px solid #cbd5e1;
+    font-size: 35px;
+}
+
+.dashboard-profile-name {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.dashboard-profile-name strong {
+    font-size: 18px;
+    color: #172033;
+}
+
+.dashboard-profile-name span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.hero-profile-photo {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+    display: block;
+}
+
+</style>
+
+
+{% endblock %}

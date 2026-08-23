@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}
+Create Assignment | VemuEEE
+{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <div>
+
+        <p class="eyebrow">
+            Vemu Institute of Technology • EEE
+        </p>
+
+        <h1>
+            Create Assignment
+        </h1>
+
+        <p class="muted">
+            Faculty Assignment Management
+        </p>
+
+    </div>
+
+    <div class="hero-badge">
+        Assignment
+    </div>
+
+</div>
+
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="alert">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+
+<div class="card">
+
+    <h2>
+        Assignment Details
+    </h2>
+
+
+    <form
+        method="post"
+        enctype="multipart/form-data"
+    >
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+
+        <button
+            type="submit"
+            class="btn"
+        >
+            Create Assignment
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}
+Student Login | VemuEEE
+{% endblock %}
+
+
+{% block content %}
+
+<div class="auth-card card">
+
+    <h1>
+        Student Login
+    </h1>
+
+    <p class="muted">
+        Login to your Student account.
+    </p>
+
+
+    {% if form.non_field_errors %}
+
+        <div class="alert alert-danger">
+
+            {% for error in form.non_field_errors %}
+
+                <p>
+                    {{ error }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <form method="post">
+
+        {% csrf_token %}
+
+
+        {% for field in form %}
+
+            <div class="form-group">
+
+                {{ field.label_tag }}
+
+                {{ field }}
+
+                {% if field.errors %}
+
+                    <div class="field-error">
+
+                        {% for error in field.errors %}
+
+                            <p>
+                                {{ error }}
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+
+        <button
+            type="submit"
+            class="btn full"
+        >
+            Student Login
+        </button>
+
+    </form>
+
+
+    <p class="center">
+
+        Don't have an account?
+
+        <a href="{% url 'register' %}?role=student">
+            Create Student Account
+        </a>
+
+    </p>
+
+</div>
+
+{% endblock %}

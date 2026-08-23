@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}
+Submit Assignment | VemuEEE
+{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <div>
+
+        <p class="eyebrow">
+            Vemu Institute of Technology • EEE
+        </p>
+
+        <h1>
+            Submit Assignment
+        </h1>
+
+        <p class="muted">
+            Upload your assignment PDF
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <h2>
+        {{ assignment.title }}
+    </h2>
+
+
+    <p>
+        <b>Subject:</b>
+        {{ assignment.subject.name }}
+    </p>
+
+
+    <p>
+        <b>Year:</b>
+        {{ assignment.year }}
+    </p>
+
+
+    <p>
+        <b>Deadline:</b>
+        {{ assignment.deadline|date:"d-m-Y H:i" }}
+    </p>
+
+
+    <p>
+        <b>Maximum Marks:</b>
+        {{ assignment.max_marks }}
+    </p>
+
+
+    {% if assignment.description %}
+
+        <p>
+            <b>Description:</b>
+            {{ assignment.description }}
+        </p>
+
+    {% endif %}
+
+
+    {% if assignment.reference_file %}
+
+        <p>
+
+            <a
+                href="{{ assignment.reference_file.url }}"
+                target="_blank"
+            >
+                📄 View Reference PDF
+            </a>
+
+        </p>
+
+    {% endif %}
+
+
+    <hr>
+
+
+    <form
+        method="post"
+        enctype="multipart/form-data"
+    >
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+
+        <button
+            type="submit"
+            class="btn"
+        >
+            Submit PDF
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

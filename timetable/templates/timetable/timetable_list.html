@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}
+Timetable | VemuEEE
+{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <div>
+
+        <p class="eyebrow">
+            Vemu Institute of Technology • EEE
+        </p>
+
+        <h1>
+            Timetable
+        </h1>
+
+        <p class="muted">
+            Manage class timetable
+        </p>
+
+    </div>
+
+    <div class="hero-badge">
+        Timetable
+    </div>
+
+</div>
+
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="alert">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+
+<div class="card">
+
+    <div
+        style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:20px;
+        "
+    >
+
+        <h2>
+            Timetable Entries
+        </h2>
+
+        <a
+            href="{% url 'add_timetable' %}"
+            class="btn"
+        >
+            + Add Timetable
+        </a>
+
+    </div>
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>
+                    Year
+                </th>
+
+                <th>
+                    Day
+                </th>
+
+                <th>
+                    Time
+                </th>
+
+                <th>
+                    Subject
+                </th>
+
+                <th>
+                    Faculty
+                </th>
+
+                <th>
+                    Room
+                </th>
+
+                <th>
+                    Action
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for item in timetables %}
+
+            <tr>
+
+                <td>
+                    {{ item.year }} Year
+                </td>
+
+                <td>
+                    {{ item.get_day_display }}
+                </td>
+
+                <td>
+                    {{ item.start_time|time:"H:i" }}
+                    -
+                    {{ item.end_time|time:"H:i" }}
+                </td>
+
+                <td>
+                    {{ item.subject.name }}
+                </td>
+
+                <td>
+                    {{ item.faculty_name|default:"—" }}
+                </td>
+
+                <td>
+                    {{ item.room|default:"—" }}
+                </td>
+
+                <td>
+
+                    <a
+                        href="{% url 'edit_timetable' item.id %}"
+                    >
+                        Edit
+                    </a>
+
+                    |
+
+                    <a
+                        href="{% url 'delete_timetable' item.id %}"
+                    >
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="7">
+                    No timetable entries available.
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

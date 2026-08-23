@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}
+Library | VemuEEE
+{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <div>
+
+        <p class="eyebrow">
+            Vemu Institute of Technology • EEE
+        </p>
+
+        <h1>
+            Library
+        </h1>
+
+        <p class="muted">
+            Library Book Management
+        </p>
+
+    </div>
+
+    <div class="hero-badge">
+        Library
+    </div>
+
+</div>
+
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="alert">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+
+<div class="card">
+
+    <div
+        style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:20px;
+        "
+    >
+
+        <h2>
+            Books
+        </h2>
+
+        <div>
+
+            <a
+                href="{% url 'add_book' %}"
+                class="btn"
+            >
+                + Add Book
+            </a>
+
+            <a
+                href="{% url 'issue_book' %}"
+                class="btn"
+            >
+                Issue Book
+            </a>
+
+            <a
+                href="{% url 'book_issues' %}"
+                class="btn"
+            >
+                Issued Books
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>
+                    Title
+                </th>
+
+                <th>
+                    Author
+                </th>
+
+                <th>
+                    ISBN
+                </th>
+
+                <th>
+                    Category
+                </th>
+
+                <th>
+                    Quantity
+                </th>
+
+                <th>
+                    Available
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for book in books %}
+
+            <tr>
+
+                <td>
+                    {{ book.title }}
+                </td>
+
+                <td>
+                    {{ book.author }}
+                </td>
+
+                <td>
+                    {{ book.isbn|default:"—" }}
+                </td>
+
+                <td>
+                    {{ book.category|default:"—" }}
+                </td>
+
+                <td>
+                    {{ book.quantity }}
+                </td>
+
+                <td>
+                    {{ book.available_quantity }}
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="6">
+                    No books available.
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

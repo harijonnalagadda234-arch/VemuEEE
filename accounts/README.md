@@ -1,0 +1,1 @@
+Registration is intentionally approval-based. Student registration should be linked to a valid college roll number in the student module during the full implementation. Faculty registration is also pending Admin approval.
