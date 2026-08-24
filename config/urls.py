@@ -1,28 +1,30 @@
-from django.conf import settings
-from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
+from django.shortcuts import redirect
+from django.conf import settings
+from django.conf.urls.static import static
 
 
 urlpatterns = [
 
     # =====================================================
-    # HOME / DASHBOARD
+    # HOME
+    # Redirect / to Student Login
     # =====================================================
 
     path(
         "",
-        include("dashboard_urls")
+        lambda request: redirect("student_login"),
     ),
 
 
     # =====================================================
-    # ADMIN
+    # DJANGO ADMIN
     # =====================================================
 
     path(
         "admin/",
-        admin.site.urls
+        admin.site.urls,
     ),
 
 
@@ -32,17 +34,7 @@ urlpatterns = [
 
     path(
         "accounts/",
-        include("accounts.urls")
-    ),
-
-
-    # =====================================================
-    # ATTENDANCE
-    # =====================================================
-
-    path(
-        "attendance/",
-        include("attendance.urls")
+        include("accounts.urls"),
     ),
 
 
@@ -52,17 +44,37 @@ urlpatterns = [
 
     path(
         "students/",
-        include("students.urls")
+        include("students.urls"),
     ),
 
 
     # =====================================================
-    # MARKS
+    # FACULTY
     # =====================================================
 
     path(
-        "marks/",
-        include("marks.urls")
+        "faculty/",
+        include("faculty.urls"),
+    ),
+
+
+    # =====================================================
+    # ACADEMICS
+    # =====================================================
+
+    path(
+        "academics/",
+        include("academics.urls"),
+    ),
+
+
+    # =====================================================
+    # ATTENDANCE
+    # =====================================================
+
+    path(
+        "attendance/",
+        include("attendance.urls"),
     ),
 
 
@@ -72,7 +84,7 @@ urlpatterns = [
 
     path(
         "assignments/",
-        include("assignments.urls")
+        include("assignments.urls"),
     ),
 
 
@@ -82,7 +94,7 @@ urlpatterns = [
 
     path(
         "library/",
-        include("library.urls")
+        include("library.urls"),
     ),
 
 
@@ -92,7 +104,7 @@ urlpatterns = [
 
     path(
         "timetable/",
-        include("timetable.urls")
+        include("timetable.urls"),
     ),
 
 
@@ -102,7 +114,27 @@ urlpatterns = [
 
     path(
         "events/",
-        include("events.urls")
+        include("events.urls"),
+    ),
+
+
+    # =====================================================
+    # REPORTS
+    # =====================================================
+
+    path(
+        "reports/",
+        include("reports.urls"),
+    ),
+
+
+    # =====================================================
+    # MARKS
+    # =====================================================
+
+    path(
+        "marks/",
+        include("marks.urls"),
     ),
 
 
@@ -112,9 +144,8 @@ urlpatterns = [
 
     path(
         "notifications/",
-        include("notifications.urls")
+        include("notifications.urls"),
     ),
-
 ]
 
 
@@ -126,5 +157,5 @@ if settings.DEBUG:
 
     urlpatterns += static(
         settings.MEDIA_URL,
-        document_root=settings.MEDIA_ROOT
+        document_root=settings.MEDIA_ROOT,
     )

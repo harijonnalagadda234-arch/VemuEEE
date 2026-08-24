@@ -1,9 +1,13 @@
+from django.contrib.auth import login
 from django.contrib.auth.views import LoginView
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib import messages
 
 from .forms import (
-    StudentRegistrationForm,
-    FacultyRegistrationForm,
+    StudentLoginForm,
+    FacultyLoginForm,
+    AdminLoginForm,
+    RegisterForm,
 )
 
 
@@ -15,32 +19,36 @@ class StudentLoginView(LoginView):
 
     template_name = "accounts/student_login.html"
 
+    authentication_form = StudentLoginForm
+
     def form_valid(self, form):
 
         user = form.get_user()
 
-        # Check Student role
-        if user.role != "STUDENT":
+        # Check student role
+        if user.role != user.Role.STUDENT:
 
-            form.add_error(
-                None,
-                "This is not a Student account."
+            messages.error(
+                self.request,
+                "This account is not a student account."
             )
 
-            return self.form_invalid(form)
+            return redirect("student_login")
 
-        # Check Admin approval
+        # Check approval
         if not user.is_approved:
 
-            form.add_error(
-                None,
-                "Your account is not approved by Admin yet."
+            messages.error(
+                self.request,
+                "Your student account is waiting for approval."
             )
 
-            return self.form_invalid(form)
+            return redirect("student_login")
 
         # Login
-        return super().form_valid(form)
+        login(self.request, user)
+
+        return redirect("/")
 
 
 # =========================================================
@@ -51,32 +59,36 @@ class FacultyLoginView(LoginView):
 
     template_name = "accounts/faculty_login.html"
 
+    authentication_form = FacultyLoginForm
+
     def form_valid(self, form):
 
         user = form.get_user()
 
-        # Check Faculty role
-        if user.role != "FACULTY":
+        # Check faculty role
+        if user.role != user.Role.FACULTY:
 
-            form.add_error(
-                None,
-                "This is not a Faculty account."
+            messages.error(
+                self.request,
+                "This account is not a faculty account."
             )
 
-            return self.form_invalid(form)
+            return redirect("faculty_login")
 
-        # Check Admin approval
+        # Check approval
         if not user.is_approved:
 
-            form.add_error(
-                None,
-                "Your account is not approved by Admin yet."
+            messages.error(
+                self.request,
+                "Your faculty account is waiting for approval."
             )
 
-            return self.form_invalid(form)
+            return redirect("faculty_login")
 
         # Login
-        return super().form_valid(form)
+        login(self.request, user)
+
+        return redirect("/")
 
 
 # =========================================================
@@ -87,104 +99,58 @@ class AdminLoginView(LoginView):
 
     template_name = "accounts/admin_login.html"
 
+    authentication_form = AdminLoginForm
+
     def form_valid(self, form):
 
         user = form.get_user()
 
-        # Check Admin role
-        if user.role != "ADMIN":
+        # Check admin permission
+        if not user.is_staff:
 
-            form.add_error(
-                None,
-                "This is not an Admin account."
+            messages.error(
+                self.request,
+                "You do not have administrator permission."
             )
 
-            return self.form_invalid(form)
+            return redirect("admin_login")
 
-        # Admin login
-        return super().form_valid(form)
+        # Login
+        login(self.request, user)
+
+        # Django admin
+        return redirect("/admin/")
 
 
 # =========================================================
-# REGISTRATION
+# REGISTER
 # =========================================================
 
 def register(request):
 
-    # =====================================================
-    # GET ROLE
-    #
-    # Student:
-    # /accounts/register/?role=student
-    #
-    # Faculty:
-    # /accounts/register/?role=faculty
-    # =====================================================
-
-    role = request.GET.get(
-        "role",
-        "student"
-    ).lower()
-
-
-    # =====================================================
-    # SELECT REGISTRATION FORM
-    # =====================================================
-
-    if role == "faculty":
-
-        form_class = FacultyRegistrationForm
-
-    else:
-
-        role = "student"
-
-        form_class = StudentRegistrationForm
-
-
-    # =====================================================
-    # POST
-    # =====================================================
-
     if request.method == "POST":
 
-        form = form_class(
-            request.POST,
-            request.FILES
-        )
+        form = RegisterForm(request.POST)
 
         if form.is_valid():
 
-            user = form.save()
+            form.save()
 
-            return render(
+            messages.success(
                 request,
-                "accounts/registration_success.html",
-                {
-                    "user": user,
-                    "role": role,
-                }
+                "Registration successful. Your account is waiting for approval."
             )
 
-
-    # =====================================================
-    # GET
-    # =====================================================
+            return redirect("student_login")
 
     else:
 
-        form = form_class()
-
-
-    # =====================================================
-    # REGISTER PAGE
-    # =====================================================
+        form = RegisterForm()
 
     return render(
         request,
         "accounts/register.html",
         {
             "form": form,
-            "role": role,
         }
     )

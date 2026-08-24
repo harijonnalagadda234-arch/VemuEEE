@@ -1,94 +1,170 @@
-{% extends "base.html" %}
+{% load static %}
 
-{% block title %}
-Student Login | VemuEEE
-{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login | VemuEEE</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <a href="/" class="brand">
+        Vemu<span>EEE</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a href="{% url 'student_login' %}">
+            Student Login
+        </a>
+
+        <a href="{% url 'faculty_login' %}">
+            Faculty Login
+        </a>
+
+        <a href="{% url 'admin_login' %}">
+            Admin Login
+        </a>
+
+    </div>
+
+</nav>
 
 
-{% block content %}
+<!-- ================= LOGIN PAGE ================= -->
 
-<div class="auth-card card">
+<div class="login-page">
 
-    <h1>
-        Student Login
-    </h1>
+    <div class="login-card">
 
-    <p class="muted">
-        Login to your Student account.
-    </p>
+        <div class="login-logo">
+            🎓
+        </div>
+
+        <h1>Student Login</h1>
+
+        <p class="login-subtitle">
+            Student Portal
+        </p>
+
+        <p class="login-description">
+            Login to your Student account.
+        </p>
 
 
-    {% if form.non_field_errors %}
+        <!-- Messages -->
 
-        <div class="alert alert-danger">
+        {% if messages %}
 
-            {% for error in form.non_field_errors %}
+            {% for message in messages %}
 
-                <p>
-                    {{ error }}
-                </p>
+                <div class="login-error">
+                    {{ message }}
+                </div>
 
             {% endfor %}
 
-        </div>
-
-    {% endif %}
+        {% endif %}
 
 
-    <form method="post">
+        <!-- Form -->
 
-        {% csrf_token %}
+        <form method="post">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+
+                <div class="login-error">
+
+                    {{ form.non_field_errors }}
+
+                </div>
+
+            {% endif %}
 
 
-        {% for field in form %}
+            <!-- Username -->
 
             <div class="form-group">
 
-                {{ field.label_tag }}
+                <label for="{{ form.username.id_for_label }}">
+                    Username
+                </label>
 
-                {{ field }}
+                {{ form.username }}
 
-                {% if field.errors %}
+                {% if form.username.errors %}
 
                     <div class="field-error">
-
-                        {% for error in field.errors %}
-
-                            <p>
-                                {{ error }}
-                            </p>
-
-                        {% endfor %}
-
+                        {{ form.username.errors }}
                     </div>
 
                 {% endif %}
 
             </div>
 
-        {% endfor %}
+
+            <!-- Password -->
+
+            <div class="form-group">
+
+                <label for="{{ form.password.id_for_label }}">
+                    Password
+                </label>
+
+                {{ form.password }}
+
+                {% if form.password.errors %}
+
+                    <div class="field-error">
+                        {{ form.password.errors }}
+                    </div>
+
+                {% endif %}
+
+            </div>
 
 
-        <button
-            type="submit"
-            class="btn full"
-        >
-            Student Login
-        </button>
+            <button
+                type="submit"
+                class="login-button"
+            >
+                Student Login
+            </button>
 
-    </form>
+        </form>
 
 
-    <p class="center">
+        <!-- ONLY STUDENT REGISTRATION LINK -->
 
-        Don't have an account?
+        <div class="login-footer">
 
-        <a href="{% url 'register' %}?role=student">
-            Create Student Account
-        </a>
+            <span>
+                Don't have an account?
+            </span>
 
-    </p>
+            <a href="{% url 'register' %}">
+                Create Student Account
+            </a>
+
+        </div>
+
+    </div>
 
 </div>
 
-{% endblock %}
+
+</body>
+</html>

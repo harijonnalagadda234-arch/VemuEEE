@@ -31,218 +31,230 @@
 
 <nav class="vemu-navbar">
 
-
     <!-- BRAND -->
 
-    <a
-        href="{% url 'dashboard' %}"
-        class="vemu-brand"
-    >
+    <a href="/" class="vemu-brand">
         Vemu<span>EEE</span>
     </a>
-
 
 
     <!-- RIGHT SIDE -->
 
     <div class="vemu-nav-right">
 
+        {% if request.user.is_authenticated %}
 
-        <!-- USERNAME -->
+            <!-- USERNAME -->
 
-        <span class="vemu-user">
-
-            {{ request.user.username }}
-
-        </span>
-
+            <span class="vemu-user">
+                {{ request.user.username }}
+            </span>
 
 
-        <!-- THREE DOT BUTTON -->
+            <!-- THREE DOT BUTTON -->
 
-        <button
-            type="button"
-            class="vemu-menu-btn"
-            onclick="toggleVemuMenu(event)"
-            aria-label="Open menu"
-        >
-            ⋮
-        </button>
-
-
-
-        <!-- =================================================
-             DROPDOWN MENU
-             ================================================= -->
-
-        <div
-            id="vemuMenu"
-            class="vemu-dropdown"
-        >
+            <button
+                type="button"
+                class="vemu-menu-btn"
+                onclick="toggleVemuMenu(event)"
+                aria-label="Open menu"
+            >
+                ⋮
+            </button>
 
 
-            <!-- USER INFO -->
+            <!-- =================================================
+                 DROPDOWN
+                 ================================================= -->
 
-            <div class="vemu-menu-header">
+            <div
+                id="vemuMenu"
+                class="vemu-dropdown"
+            >
 
-                <strong>
+                <!-- USER INFO -->
 
-                    {{ request.user.get_full_name|default:request.user.username }}
+                <div class="vemu-menu-header">
 
-                </strong>
+                    <strong>
 
-                <small>
+                        {% if request.user.get_full_name %}
+                            {{ request.user.get_full_name }}
+                        {% else %}
+                            {{ request.user.username }}
+                        {% endif %}
 
-                    {{ request.user.get_role_display }}
+                    </strong>
 
-                </small>
+                    <small>
+                        {{ request.user.get_role_display }}
+                    </small>
+
+                </div>
+
+
+                <!-- HOME -->
+
+                <a href="/">
+                    🏠 Home
+                </a>
+
+
+                <!-- =================================================
+                     STUDENT
+                     ================================================= -->
+
+                {% if request.user.role == "STUDENT" %}
+
+                    <a href="{% url 'my_attendance' %}">
+                        📊 Attendance
+                    </a>
+
+                    <a href="{% url 'student_marks' %}">
+                        📝 Marks
+                    </a>
+
+                    <a href="{% url 'student_assignments' %}">
+                        📚 Assignments
+                    </a>
+
+                    <a href="{% url 'my_library' %}">
+                        📖 Library
+                    </a>
+
+                    <a href="{% url 'my_timetable' %}">
+                        🕐 Timetable
+                    </a>
+
+                    <a href="{% url 'my_events' %}">
+                        🎓 Functions & Seminars
+                    </a>
+
+                    <a href="{% url 'my_notifications' %}">
+                        🔔 Notifications
+                    </a>
+
+
+                <!-- =================================================
+                     FACULTY
+                     ================================================= -->
+
+                {% elif request.user.role == "FACULTY" %}
+
+                    <a href="{% url 'mark_attendance' %}">
+                        📊 Mark Attendance
+                    </a>
+
+                    <a href="{% url 'enter_marks' %}">
+                        📝 Enter Marks
+                    </a>
+
+                    <a href="{% url 'faculty_assignments' %}">
+                        📚 Assignments
+                    </a>
+
+                    <a href="{% url 'book_list' %}">
+                        📖 Library
+                    </a>
+
+                    <a href="{% url 'timetable_list' %}">
+                        🕐 Timetable
+                    </a>
+
+                    <a href="{% url 'event_list' %}">
+                        🎓 Functions & Seminars
+                    </a>
+
+                    <a href="{% url 'notification_list' %}">
+                        🔔 Notifications
+                    </a>
+
+
+                <!-- =================================================
+                     ADMIN
+                     ================================================= -->
+
+                {% elif request.user.role == "ADMIN" %}
+
+                    <a href="/admin/">
+                        ⚙️ Admin Panel
+                    </a>
+
+                    <a href="{% url 'book_list' %}">
+                        📖 Library
+                    </a>
+
+                    <a href="{% url 'timetable_list' %}">
+                        🕐 Timetable
+                    </a>
+
+                    <a href="{% url 'event_list' %}">
+                        🎓 Functions & Seminars
+                    </a>
+
+                    <a href="{% url 'notification_list' %}">
+                        🔔 Notifications
+                    </a>
+
+                {% endif %}
+
+
+                <!-- DIVIDER -->
+
+                <div class="vemu-divider"></div>
+
+
+                <!-- LOGOUT -->
+
+                <form
+                    method="post"
+                    action="{% url 'logout' %}"
+                    class="vemu-logout"
+                >
+
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        🚪 Logout
+                    </button>
+
+                </form>
 
             </div>
 
 
-
-            <!-- DASHBOARD -->
-
-            <a href="{% url 'dashboard' %}">
-                🏠 Dashboard
-            </a>
-
-
+        {% else %}
 
             <!-- =================================================
-                 STUDENT MENU
+                 NOT LOGGED IN
                  ================================================= -->
 
-            {% if request.user.role == "STUDENT" %}
+            <div class="vemu-login-links">
 
-                <a href="{% url 'my_attendance' %}">
-                    📊 Attendance
+                <a href="{% url 'student_login' %}">
+                    Student Login
                 </a>
 
-                <a href="{% url 'student_marks' %}">
-                    📝 Marks
+                <a href="{% url 'faculty_login' %}">
+                    Faculty Login
                 </a>
 
-                <a href="{% url 'student_assignments' %}">
-                    📚 Assignments
+                <a href="{% url 'admin_login' %}">
+                    Admin Login
                 </a>
 
-                <a href="{% url 'my_library' %}">
-                    📖 Library
-                </a>
+            </div>
 
-                <a href="{% url 'my_timetable' %}">
-                    🕐 Timetable
-                </a>
-
-                <a href="{% url 'my_events' %}">
-                    🎓 Functions & Seminars
-                </a>
-
-                <a href="{% url 'my_notifications' %}">
-                    🔔 Notifications
-                </a>
-
-
-            <!-- =================================================
-                 FACULTY MENU
-                 ================================================= -->
-
-            {% elif request.user.role == "FACULTY" %}
-
-                <a href="{% url 'mark_attendance' %}">
-                    📊 Mark Attendance
-                </a>
-
-                <a href="{% url 'enter_marks' %}">
-                    📝 Enter Marks
-                </a>
-
-                <a href="{% url 'faculty_assignments' %}">
-                    📚 Assignments
-                </a>
-
-                <a href="{% url 'book_list' %}">
-                    📖 Library
-                </a>
-
-                <a href="{% url 'timetable_list' %}">
-                    🕐 Timetable
-                </a>
-
-                <a href="{% url 'event_list' %}">
-                    🎓 Functions & Seminars
-                </a>
-
-                <a href="{% url 'notification_list' %}">
-                    🔔 Notifications
-                </a>
-
-
-            <!-- =================================================
-                 ADMIN MENU
-                 ================================================= -->
-
-            {% elif request.user.role == "ADMIN" %}
-
-                <a href="/admin/">
-                    ⚙️ Admin Panel
-                </a>
-
-                <a href="{% url 'book_list' %}">
-                    📖 Library
-                </a>
-
-                <a href="{% url 'timetable_list' %}">
-                    🕐 Timetable
-                </a>
-
-                <a href="{% url 'event_list' %}">
-                    🎓 Functions & Seminars
-                </a>
-
-                <a href="{% url 'notification_list' %}">
-                    🔔 Notifications
-                </a>
-
-            {% endif %}
-
-
-
-            <!-- DIVIDER -->
-
-            <div class="vemu-divider"></div>
-
-
-
-            <!-- LOGOUT -->
-
-            <form
-                method="post"
-                action="{% url 'logout' %}"
-                class="vemu-logout"
-            >
-
-                {% csrf_token %}
-
-                <button type="submit">
-                    🚪 Logout
-                </button>
-
-            </form>
-
-
-        </div>
+        {% endif %}
 
     </div>
 
 </nav>
 
 
-
 <!-- =====================================================
      MAIN CONTENT
-     ===================================================== -->
+     ================================================= -->
 
 <main class="container">
 
@@ -278,16 +290,13 @@
     {% endif %}
 
 
-
     <!-- PAGE CONTENT -->
 
     {% block content %}
 
     {% endblock %}
 
-
 </main>
-
 
 
 <!-- =====================================================
@@ -301,7 +310,6 @@
 </footer>
 
 
-
 <!-- =====================================================
      JAVASCRIPT
      ===================================================== -->
@@ -312,38 +320,32 @@ function toggleVemuMenu(event) {
 
     event.stopPropagation();
 
-    const menu =
-        document.getElementById("vemuMenu");
+    const menu = document.getElementById("vemuMenu");
 
-    menu.classList.toggle("vemu-open");
-
+    if (menu) {
+        menu.classList.toggle("vemu-open");
+    }
 }
 
 
-document.addEventListener(
-    "click",
-    function(event) {
+document.addEventListener("click", function(event) {
 
-        const menu =
-            document.getElementById("vemuMenu");
+    const menu =
+        document.getElementById("vemuMenu");
 
-        const button =
-            document.querySelector(".vemu-menu-btn");
+    const button =
+        document.querySelector(".vemu-menu-btn");
 
-
-        if (
-            menu &&
-            button &&
-            !menu.contains(event.target) &&
-            !button.contains(event.target)
-        ) {
-
-            menu.classList.remove("vemu-open");
-
-        }
-
+    if (
+        menu &&
+        button &&
+        !menu.contains(event.target) &&
+        !button.contains(event.target)
+    ) {
+        menu.classList.remove("vemu-open");
     }
-);
+
+});
 
 </script>
 

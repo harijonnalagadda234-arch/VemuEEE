@@ -45,7 +45,7 @@ urlpatterns = [
 
 
     # =====================================================
-    # REGISTRATION
+    # REGISTER
     # =====================================================
 
     path(
@@ -64,5 +64,4 @@ urlpatterns = [
         LogoutView.as_view(),
         name="logout",
     ),
-
 ]

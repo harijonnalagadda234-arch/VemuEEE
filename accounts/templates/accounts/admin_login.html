@@ -1,150 +1,302 @@
-{% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Admin Login | VemuEEE</title>
 
-    <link
-        rel="stylesheet"
-        href="{% static 'css/style.css' %}"
-    >
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f3ff, #f8fafc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.10);
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 15px;
+            border-radius: 16px;
+            background: #7c3aed;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .title {
+            text-align: center;
+            color: #111827;
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .role-badge {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .role-badge span {
+            display: inline-block;
+            padding: 7px 16px;
+            background: #ede9fe;
+            color: #7c3aed;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #374151;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.10);
+        }
+
+        .error-box {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 11px 13px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .login-btn {
+            width: 100%;
+            border: none;
+            padding: 13px;
+            border-radius: 9px;
+            background: #7c3aed;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .login-btn:hover {
+            background: #6d28d9;
+            transform: translateY(-1px);
+        }
+
+        .other-login {
+            margin-top: 25px;
+            padding-top: 22px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .other-title {
+            text-align: center;
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .role-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 11px 8px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .student-btn {
+            background: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+        }
+
+        .faculty-btn {
+            background: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+
+            .login-card {
+                padding: 25px 20px;
+            }
+
+            .role-buttons {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
 
 </head>
 
-
 <body>
 
-<div class="login-page">
+<div class="login-container">
 
-    <div class="login-card admin-login-card">
+    <div class="login-card">
 
-        <div class="login-logo admin-logo">
-            ⚙️
+        <div class="logo">
+            AD
         </div>
 
-
-        <h1>
+        <h1 class="title">
             Admin Login
         </h1>
 
-
-        <p class="login-subtitle">
-            Vemu Institute of Technology
+        <p class="subtitle">
+            VemuEEE Administration Portal
         </p>
 
-
-        <p class="login-description">
-            Student Academic Management System
-        </p>
-
+        <div class="role-badge">
+            <span>ADMINISTRATOR</span>
+        </div>
 
         {% if form.non_field_errors %}
-
-            <div class="login-error">
-
-                {% for error in form.non_field_errors %}
-
-                    <div>
-                        {{ error }}
-                    </div>
-
-                {% endfor %}
-
+            <div class="error-box">
+                {{ form.non_field_errors }}
             </div>
-
         {% endif %}
-
 
         <form method="post">
 
             {% csrf_token %}
 
-
             <div class="form-group">
 
-                <label for="id_username">
+                <label for="{{ form.username.id_for_label }}">
                     Username
                 </label>
 
-                <input
-                    type="text"
-                    name="username"
-                    id="id_username"
-                    placeholder="Enter admin username"
-                    autocomplete="username"
-                    required
-                >
+                {{ form.username }}
+
+                {% for error in form.username.errors %}
+                    <div class="error-box">
+                        {{ error }}
+                    </div>
+                {% endfor %}
 
             </div>
-
 
             <div class="form-group">
 
-                <label for="id_password">
+                <label for="{{ form.password.id_for_label }}">
                     Password
                 </label>
 
-                <input
-                    type="password"
-                    name="password"
-                    id="id_password"
-                    placeholder="Enter admin password"
-                    autocomplete="current-password"
-                    required
-                >
+                {{ form.password }}
+
+                {% for error in form.password.errors %}
+                    <div class="error-box">
+                        {{ error }}
+                    </div>
+                {% endfor %}
 
             </div>
 
+            <input type="hidden" name="next" value="{{ next }}">
 
-            {% if next %}
-
-                <input
-                    type="hidden"
-                    name="next"
-                    value="{{ next }}"
-                >
-
-            {% endif %}
-
-
-            <button
-                type="submit"
-                class="login-button admin-button"
-            >
+            <button type="submit" class="login-btn">
                 Login as Admin
             </button>
 
         </form>
 
+        <div class="other-login">
 
-        <div class="login-footer">
+            <div class="other-title">
+                Login as another role
+            </div>
 
-            <a href="{% url 'student_login' %}">
-                🎓 Student Login
-            </a>
+            <div class="role-buttons">
 
-            <span>•</span>
+                <a href="{% url 'student_login' %}"
+                   class="role-btn student-btn">
+                    Student Login
+                </a>
 
-            <a href="{% url 'faculty_login' %}">
-                👨‍🏫 Faculty Login
-            </a>
+                <a href="{% url 'faculty_login' %}"
+                   class="role-btn faculty-btn">
+                    Faculty Login
+                </a>
+
+            </div>
 
         </div>
 
     </div>
 
+    <div class="footer">
+        © 2026 VemuEEE • Administration Portal
+    </div>
+
 </div>
 
 </body>
-
 </html>
