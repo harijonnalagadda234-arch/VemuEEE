@@ -61,7 +61,9 @@ urlpatterns = [
 
     path(
         "logout/",
-        LogoutView.as_view(),
+        LogoutView.as_view(
+            next_page="student_login"
+        ),
         name="logout",
     ),
 ]

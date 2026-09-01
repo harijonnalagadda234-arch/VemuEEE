@@ -1,0 +1,669 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Attendance | VemuEEE
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    /* =========================================
+       PAGE
+    ========================================= */
+
+    .attendance-page {
+        min-height: 100vh;
+        background: #f4f6fb;
+        padding: 28px 0 60px;
+    }
+
+    .attendance-container {
+        width: 78%;
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+
+
+    /* =========================================
+       BLUE HERO BANNER
+    ========================================= */
+
+    .attendance-hero {
+        position: relative;
+        overflow: hidden;
+
+        min-height: 315px;
+
+        padding: 65px 55px;
+
+        border-radius: 25px;
+
+        background:
+            linear-gradient(
+                115deg,
+                #1d327c 0%,
+                #214cc7 48%,
+                #443bd1 100%
+            );
+
+        color: white;
+
+        box-shadow:
+            0 20px 45px rgba(35, 60, 150, 0.18);
+
+        margin-bottom: 30px;
+    }
+
+
+    /* Decorative circles */
+
+    .attendance-hero::before {
+        content: "";
+        position: absolute;
+
+        width: 360px;
+        height: 360px;
+
+        border-radius: 50%;
+
+        background: rgba(255, 255, 255, 0.08);
+
+        top: -195px;
+        right: 70px;
+    }
+
+
+    .attendance-hero::after {
+        content: "";
+        position: absolute;
+
+        width: 220px;
+        height: 220px;
+
+        border-radius: 50%;
+
+        background: rgba(255, 255, 255, 0.08);
+
+        right: -40px;
+        bottom: -110px;
+    }
+
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+
+    .college-name {
+        font-size: 14px;
+        font-weight: 800;
+
+        letter-spacing: 2px;
+
+        margin-bottom: 25px;
+
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+
+    .hero-title {
+        font-size: 62px;
+
+        line-height: 1;
+
+        margin: 0;
+
+        font-weight: 800;
+
+        letter-spacing: -2px;
+    }
+
+
+    .hero-subtitle {
+        margin-top: 22px;
+
+        font-size: 17px;
+
+        color: rgba(255, 255, 255, 0.55);
+    }
+
+
+    .hero-right-text {
+        position: absolute;
+
+        right: 55px;
+        top: 50%;
+
+        transform: translateY(-50%);
+
+        z-index: 3;
+
+        font-size: 18px;
+
+        font-weight: 600;
+
+        color: white;
+    }
+
+
+    /* =========================================
+       STUDENT INFORMATION CARD
+    ========================================= */
+
+    .student-card {
+        background: white;
+
+        border-radius: 15px;
+
+        padding: 35px 28px;
+
+        margin-bottom: 28px;
+
+        border: 1px solid #e5e7eb;
+
+        box-shadow:
+            0 7px 20px rgba(15, 23, 42, 0.05);
+    }
+
+
+    .student-row {
+        display: flex;
+
+        align-items: center;
+
+        margin-bottom: 25px;
+
+        font-size: 17px;
+
+        color: #172b4d;
+    }
+
+
+    .student-row:last-child {
+        margin-bottom: 0;
+    }
+
+
+    .student-label {
+        font-weight: 800;
+
+        margin-right: 5px;
+
+        color: #101d36;
+    }
+
+
+    .student-value {
+        color: #17345f;
+    }
+
+
+    /* =========================================
+       ATTENDANCE DETAILS CARD
+    ========================================= */
+
+    .details-card {
+        background: white;
+
+        border-radius: 15px;
+
+        padding: 30px 28px;
+
+        border: 1px solid #e5e7eb;
+
+        box-shadow:
+            0 7px 20px rgba(15, 23, 42, 0.05);
+    }
+
+
+    .details-title {
+        margin: 0 0 22px;
+
+        font-size: 23px;
+
+        font-weight: 800;
+
+        color: #12284a;
+    }
+
+
+    /* =========================================
+       TABLE
+    ========================================= */
+
+    .table-wrapper {
+        width: 100%;
+
+        overflow-x: auto;
+    }
+
+
+    .attendance-table {
+        width: 100%;
+
+        border-collapse: collapse;
+
+        font-size: 15px;
+    }
+
+
+    .attendance-table thead th {
+        text-align: left;
+
+        padding: 17px 16px;
+
+        background: #f6f8fb;
+
+        color: #101d36;
+
+        font-weight: 800;
+
+        border-bottom: 1px solid #dfe4eb;
+    }
+
+
+    .attendance-table tbody td {
+        padding: 17px 16px;
+
+        color: #263b5a;
+
+        border-bottom: 1px solid #edf0f4;
+    }
+
+
+    .attendance-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+
+    .attendance-table tbody tr:hover {
+        background: #fafbfe;
+    }
+
+
+    /* =========================================
+       STATUS
+    ========================================= */
+
+    .status {
+        display: inline-block;
+
+        padding: 7px 14px;
+
+        border-radius: 20px;
+
+        font-size: 13px;
+
+        font-weight: 800;
+    }
+
+
+    .present {
+        background: #dcfce7;
+
+        color: #15803d;
+    }
+
+
+    .absent {
+        background: #fee2e2;
+
+        color: #dc2626;
+    }
+
+
+    /* =========================================
+       EMPTY STATE
+    ========================================= */
+
+    .empty-state {
+        text-align: center;
+
+        padding: 65px 20px;
+    }
+
+
+    .empty-icon {
+        font-size: 45px;
+
+        margin-bottom: 15px;
+    }
+
+
+    .empty-state h3 {
+        margin: 0;
+
+        font-size: 21px;
+
+        color: #12284a;
+    }
+
+
+    .empty-state p {
+        margin-top: 10px;
+
+        color: #6b7280;
+
+        font-size: 14px;
+    }
+
+
+    /* =========================================
+       BACK BUTTON
+    ========================================= */
+
+    .back-area {
+        margin-top: 25px;
+    }
+
+
+    .back-button {
+        display: inline-block;
+
+        padding: 11px 20px;
+
+        border-radius: 9px;
+
+        background: white;
+
+        color: #173b86;
+
+        text-decoration: none;
+
+        font-weight: 700;
+
+        border: 1px solid #dfe4eb;
+
+        transition: 0.2s;
+    }
+
+
+    .back-button:hover {
+        background: #f1f4fa;
+    }
+
+
+    /* =========================================
+       MOBILE
+    ========================================= */
+
+    @media (max-width: 900px) {
+
+        .attendance-container {
+            width: 92%;
+        }
+
+        .attendance-hero {
+            padding: 45px 35px;
+
+            min-height: 270px;
+        }
+
+        .hero-title {
+            font-size: 48px;
+        }
+
+        .hero-right-text {
+            display: none;
+        }
+    }
+
+
+    @media (max-width: 600px) {
+
+        .attendance-page {
+            padding-top: 18px;
+        }
+
+        .attendance-container {
+            width: 94%;
+        }
+
+        .attendance-hero {
+            padding: 35px 25px;
+
+            border-radius: 20px;
+        }
+
+        .college-name {
+            font-size: 11px;
+        }
+
+        .hero-title {
+            font-size: 38px;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+        }
+
+        .student-card,
+        .details-card {
+            padding: 22px 18px;
+        }
+
+        .attendance-table {
+            min-width: 650px;
+        }
+    }
+
+</style>
+
+
+<div class="attendance-page">
+
+    <div class="attendance-container">
+
+
+        <!-- =====================================
+             HERO
+        ====================================== -->
+
+        <div class="attendance-hero">
+
+            <div class="hero-content">
+
+                <div class="college-name">
+                    VEMU INSTITUTE OF TECHNOLOGY • EEE
+                </div>
+
+                <h1 class="hero-title">
+                    My Attendance
+                </h1>
+
+                <div class="hero-subtitle">
+                    Student Attendance Performance
+                </div>
+
+            </div>
+
+            <div class="hero-right-text">
+                Attendance
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             STUDENT INFORMATION
+        ====================================== -->
+
+        <div class="student-card">
+
+            <div class="student-row">
+
+                <span class="student-label">
+                    Name:
+                </span>
+
+                <span class="student-value">
+                    {{ student.user.get_full_name|default:student.user.username }}
+                </span>
+
+            </div>
+
+
+            <div class="student-row">
+
+                <span class="student-label">
+                    Roll Number:
+                </span>
+
+                <span class="student-value">
+                    {{ student.roll_number }}
+                </span>
+
+            </div>
+
+
+            <div class="student-row">
+
+                <span class="student-label">
+                    Year:
+                </span>
+
+                <span class="student-value">
+                    {{ student.get_year_display }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             ATTENDANCE DETAILS
+        ====================================== -->
+
+        <div class="details-card">
+
+            <h2 class="details-title">
+                Attendance Details
+            </h2>
+
+
+            {% if records %}
+
+                <div class="table-wrapper">
+
+                    <table class="attendance-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Period
+                                </th>
+
+                                <th>
+                                    Subject
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for record in records %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ record.date|date:"d M Y" }}
+                                    </td>
+
+                                    <td>
+                                        Period {{ record.period_number }}
+                                    </td>
+
+                                    <td>
+                                        {{ record.subject.name }}
+                                    </td>
+
+                                    <td>
+
+                                        {% if record.present %}
+
+                                            <span class="status present">
+                                                Present
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status absent">
+                                                Absent
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        📊
+                    </div>
+
+                    <h3>
+                        No Attendance Records
+                    </h3>
+
+                    <p>
+                        Your attendance records will appear here
+                        once faculty members mark your attendance.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- =====================================
+             BACK TO DASHBOARD
+        ====================================== -->
+
+        <div class="back-area">
+
+            <a
+                href="{% url 'dashboard' %}"
+                class="back-button"
+            >
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

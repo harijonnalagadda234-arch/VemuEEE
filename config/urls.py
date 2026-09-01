@@ -1,25 +1,26 @@
 from django.contrib import admin
 from django.urls import include, path
-from django.shortcuts import redirect
 from django.conf import settings
 from django.conf.urls.static import static
+
+from .views import dashboard
 
 
 urlpatterns = [
 
     # =====================================================
-    # HOME
-    # Redirect / to Student Login
+    # DASHBOARD / HOME
     # =====================================================
 
     path(
         "",
-        lambda request: redirect("student_login"),
+        dashboard,
+        name="dashboard",
     ),
 
 
     # =====================================================
-    # DJANGO ADMIN
+    # ADMIN
     # =====================================================
 
     path(

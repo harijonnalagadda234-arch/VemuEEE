@@ -1,7 +1,7 @@
 from django.contrib.auth import login
 from django.contrib.auth.views import LoginView
-from django.shortcuts import render, redirect
 from django.contrib import messages
+from django.shortcuts import render, redirect
 
 from .forms import (
     StudentLoginForm,
@@ -11,88 +11,156 @@ from .forms import (
 )
 
 
+# =========================================================
+# STUDENT LOGIN
+# =========================================================
+
 class StudentLoginView(LoginView):
 
     template_name = "accounts/student_login.html"
+
     authentication_form = StudentLoginForm
+
+    redirect_authenticated_user = False
 
     def form_valid(self, form):
 
         user = form.get_user()
 
-        if user.role != User.Role.STUDENT:
+        # Check student role
+        if user.role != "STUDENT":
+
             messages.error(
                 self.request,
                 "This account is not a student account."
             )
+
             return redirect("student_login")
 
+        # Check approval
         if not user.is_approved:
+
             messages.error(
                 self.request,
                 "Your student account is waiting for approval."
             )
+
             return redirect("student_login")
 
-        login(self.request, user)
+        # Login user
+        login(
+            self.request,
+            user
+        )
 
-        return redirect("/")
+        # Open dashboard
+        return redirect("dashboard")
 
+
+# =========================================================
+# FACULTY LOGIN
+# =========================================================
 
 class FacultyLoginView(LoginView):
 
     template_name = "accounts/faculty_login.html"
+
     authentication_form = FacultyLoginForm
+
+    redirect_authenticated_user = False
 
     def form_valid(self, form):
 
         user = form.get_user()
 
-        if user.role != User.Role.FACULTY:
+        # Check faculty role
+        if user.role != "FACULTY":
+
             messages.error(
                 self.request,
                 "This account is not a faculty account."
             )
+
             return redirect("faculty_login")
 
+        # Check approval
         if not user.is_approved:
+
             messages.error(
                 self.request,
                 "Your faculty account is waiting for approval."
             )
+
             return redirect("faculty_login")
 
-        login(self.request, user)
+        # Login user
+        login(
+            self.request,
+            user
+        )
 
-        return redirect("/")
+        # Open dashboard
+        return redirect("dashboard")
 
+
+# =========================================================
+# ADMIN LOGIN
+# =========================================================
 
 class AdminLoginView(LoginView):
 
     template_name = "accounts/admin_login.html"
+
     authentication_form = AdminLoginForm
+
+    redirect_authenticated_user = False
 
     def form_valid(self, form):
 
         user = form.get_user()
 
+        # Check admin role
+        if user.role != "ADMIN":
+
+            messages.error(
+                self.request,
+                "This account is not an administrator account."
+            )
+
+            return redirect("admin_login")
+
+        # Check staff permission
         if not user.is_staff:
+
             messages.error(
                 self.request,
                 "You do not have administrator permission."
             )
+
             return redirect("admin_login")
 
-        login(self.request, user)
+        # Login user
+        login(
+            self.request,
+            user
+        )
 
+        # Open Django admin
         return redirect("/admin/")
 
+
+# =========================================================
+# REGISTER STUDENT
+# =========================================================
 
 def register(request):
 
     if request.method == "POST":
 
-        form = StudentRegistrationForm(request.POST, request.FILES)
+        form = StudentRegistrationForm(
+            request.POST,
+            request.FILES
+        )
 
         if form.is_valid():
 
@@ -106,10 +174,13 @@ def register(request):
             return redirect("student_login")
 
     else:
+
         form = StudentRegistrationForm()
 
     return render(
         request,
         "accounts/register.html",
-        {"form": form}
+        {
+            "form": form,
+        }
     )

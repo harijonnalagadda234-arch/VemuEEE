@@ -1,6 +1,9 @@
 from django.urls import path
 
-from .views import my_attendance, student_marks
+from .views import (
+    my_attendance,
+    student_marks,
+)
 
 
 urlpatterns = [

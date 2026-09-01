@@ -48,7 +48,7 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('pdf_file', models.FileField(upload_to='assignments/submissions/')),
                 ('submitted_at', models.DateTimeField(auto_now_add=True)),
-                ('mark_attendance.html', models.DecimalField(blank=True, decimal_places=2, max_digits=6, null=True)),
+                ('my_attendance.html', models.DecimalField(blank=True, decimal_places=2, max_digits=6, null=True)),
                 ('remarks', models.TextField(blank=True)),
                 ('assignment', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='submissions', to='assignments.assignment')),
                 ('student', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='students.studentprofile')),

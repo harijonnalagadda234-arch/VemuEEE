@@ -20,13 +20,14 @@ from .models import (
 )
 
 
+# =========================================================
+# FACULTY / ADMIN - ASSIGNMENT LIST
+# =========================================================
+
 @login_required
 def faculty_assignments(request):
 
-    if request.user.role not in [
-        "FACULTY",
-        "ADMIN"
-    ]:
+    if request.user.role not in ["FACULTY", "ADMIN"]:
 
         messages.error(
             request,
@@ -35,15 +36,12 @@ def faculty_assignments(request):
 
         return redirect("dashboard")
 
-
-    assignments = Assignment.objects.filter(
-        created_by=request.user
-    ).select_related(
-        "subject"
-    ).order_by(
-        "-deadline"
+    assignments = (
+        Assignment.objects
+        .filter(created_by=request.user)
+        .select_related("subject")
+        .order_by("-deadline")
     )
-
 
     return render(
         request,
@@ -54,13 +52,14 @@ def faculty_assignments(request):
     )
 
 
+# =========================================================
+# FACULTY / ADMIN - CREATE ASSIGNMENT
+# =========================================================
+
 @login_required
 def create_assignment(request):
 
-    if request.user.role not in [
-        "FACULTY",
-        "ADMIN"
-    ]:
+    if request.user.role not in ["FACULTY", "ADMIN"]:
 
         messages.error(
             request,
@@ -69,14 +68,12 @@ def create_assignment(request):
 
         return redirect("dashboard")
 
-
     if request.method == "POST":
 
         form = AssignmentForm(
             request.POST,
             request.FILES
         )
-
 
         if form.is_valid():
 
@@ -88,22 +85,18 @@ def create_assignment(request):
 
             assignment.save()
 
-
             messages.success(
                 request,
                 "Assignment created successfully."
             )
 
-
             return redirect(
                 "faculty_assignments"
             )
 
-
     else:
 
         form = AssignmentForm()
-
 
     return render(
         request,
@@ -113,6 +106,10 @@ def create_assignment(request):
         }
     )
 
+
+# =========================================================
+# STUDENT - VIEW ASSIGNMENTS
+# =========================================================
 
 @login_required
 def student_assignments(request):
@@ -126,7 +123,6 @@ def student_assignments(request):
 
         return redirect("dashboard")
 
-
     try:
 
         student = StudentProfile.objects.get(
@@ -137,51 +133,50 @@ def student_assignments(request):
 
         messages.error(
             request,
-            "Student profile not found."
+            "Your student profile has not been created yet."
         )
 
         return redirect("dashboard")
 
-
-    assignments = Assignment.objects.filter(
-        year=student.year
-    ).select_related(
-        "subject"
-    ).order_by(
-        "deadline"
+    assignments = (
+        Assignment.objects
+        .filter(year=student.year)
+        .select_related("subject")
+        .order_by("deadline")
     )
-
 
     for assignment in assignments:
 
         assignment.student_submission = (
-            AssignmentSubmission.objects.filter(
+            AssignmentSubmission.objects
+            .filter(
                 assignment=assignment,
                 student=student
-            ).first()
+            )
+            .first()
         )
-
 
     faculty_assignments = (
-        FacultyAddedAssignment.objects.filter(
-            student=student
-        ).select_related(
-            "subject"
-        ).order_by(
-            "-added_at"
-        )
+        FacultyAddedAssignment.objects
+        .filter(student=student)
+        .select_related("subject")
+        .order_by("-added_at")
     )
-
 
     return render(
         request,
         "assignments/student_assignments.html",
         {
+            "student": student,
             "assignments": assignments,
             "faculty_assignments": faculty_assignments,
         }
     )
 
+
+# =========================================================
+# STUDENT - SUBMIT ASSIGNMENT
+# =========================================================
 
 @login_required
 def submit_assignment(
@@ -198,7 +193,6 @@ def submit_assignment(
 
         return redirect("dashboard")
 
-
     try:
 
         student = StudentProfile.objects.get(
@@ -209,17 +203,15 @@ def submit_assignment(
 
         messages.error(
             request,
-            "Student profile not found."
+            "Your student profile has not been created yet."
         )
 
         return redirect("dashboard")
-
 
     assignment = get_object_or_404(
         Assignment,
         id=assignment_id
     )
-
 
     if assignment.year != student.year:
 
@@ -232,14 +224,14 @@ def submit_assignment(
             "student_assignments"
         )
 
-
     existing_submission = (
-        AssignmentSubmission.objects.filter(
+        AssignmentSubmission.objects
+        .filter(
             assignment=assignment,
             student=student
-        ).first()
+        )
+        .first()
     )
-
 
     if request.method == "POST":
 
@@ -249,7 +241,6 @@ def submit_assignment(
             instance=existing_submission
         )
 
-
         if form.is_valid():
 
             submission = form.save(
@@ -257,29 +248,24 @@ def submit_assignment(
             )
 
             submission.assignment = assignment
-
             submission.student = student
 
             submission.save()
-
 
             messages.success(
                 request,
                 "Assignment submitted successfully."
             )
 
-
             return redirect(
                 "student_assignments"
             )
-
 
     else:
 
         form = AssignmentSubmissionForm(
             instance=existing_submission
         )
-
 
     return render(
         request,

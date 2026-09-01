@@ -1,61 +1,103 @@
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.contrib.auth.forms import (
+    AuthenticationForm,
+    UserCreationForm,
+)
 
 from .models import User
 
 
+# =====================================================
+# STUDENT LOGIN
+# =====================================================
+
 class StudentLoginForm(AuthenticationForm):
+
     username = forms.CharField(
-        widget=forms.TextInput(attrs={
-            "class": "form-control",
-            "placeholder": "Username",
-        })
+        label="Student ID",
+        widget=forms.TextInput(
+            attrs={
+                "class": "form-control",
+                "placeholder": "Enter Student ID",
+            }
+        ),
     )
 
     password = forms.CharField(
-        widget=forms.PasswordInput(attrs={
-            "class": "form-control",
-            "placeholder": "Password",
-        })
+        label="Password",
+        widget=forms.PasswordInput(
+            attrs={
+                "class": "form-control",
+                "placeholder": "Enter Password",
+            }
+        ),
     )
 
+
+# =====================================================
+# FACULTY LOGIN
+# =====================================================
 
 class FacultyLoginForm(AuthenticationForm):
+
     username = forms.CharField(
-        widget=forms.TextInput(attrs={
-            "class": "form-control",
-            "placeholder": "Faculty Username",
-        })
+        label="Faculty Username",
+        widget=forms.TextInput(
+            attrs={
+                "class": "form-control",
+                "placeholder": "Enter Faculty Username",
+            }
+        ),
     )
 
     password = forms.CharField(
-        widget=forms.PasswordInput(attrs={
-            "class": "form-control",
-            "placeholder": "Password",
-        })
+        label="Password",
+        widget=forms.PasswordInput(
+            attrs={
+                "class": "form-control",
+                "placeholder": "Enter Password",
+            }
+        ),
     )
 
+
+# =====================================================
+# ADMIN LOGIN
+# =====================================================
 
 class AdminLoginForm(AuthenticationForm):
+
     username = forms.CharField(
-        widget=forms.TextInput(attrs={
-            "class": "form-control",
-            "placeholder": "Admin Username",
-        })
+        label="Admin Username",
+        widget=forms.TextInput(
+            attrs={
+                "class": "form-control",
+                "placeholder": "Enter Admin Username",
+            }
+        ),
     )
 
     password = forms.CharField(
-        widget=forms.PasswordInput(attrs={
-            "class": "form-control",
-            "placeholder": "Admin Password",
-        })
+        label="Password",
+        widget=forms.PasswordInput(
+            attrs={
+                "class": "form-control",
+                "placeholder": "Enter Password",
+            }
+        ),
     )
 
+
+# =====================================================
+# STUDENT REGISTRATION
+# =====================================================
 
 class StudentRegistrationForm(UserCreationForm):
 
     class Meta:
+
         model = User
+
         fields = [
             "username",
             "college_email",
@@ -67,6 +109,7 @@ class StudentRegistrationForm(UserCreationForm):
         ]
 
     def save(self, commit=True):
+
         user = super().save(commit=False)
 
         user.role = User.Role.STUDENT

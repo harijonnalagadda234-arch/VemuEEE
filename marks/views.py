@@ -8,9 +8,14 @@ from students.models import StudentProfile
 from .models import Mark
 
 
+# =========================================================
+# FACULTY / ADMIN - ENTER MARKS
+# =========================================================
+
 @login_required
 def enter_marks(request):
 
+    # Only Faculty and Admin
     if request.user.role not in ["FACULTY", "ADMIN"]:
         messages.error(
             request,
@@ -18,73 +23,128 @@ def enter_marks(request):
         )
         return redirect("dashboard")
 
+    # =====================================================
+    # POST
+    # =====================================================
+
     if request.method == "POST":
 
         action = request.POST.get("action")
 
-        # =========================
+        # =================================================
         # LOAD STUDENTS
-        # =========================
+        # =================================================
 
         if action == "load":
 
-            year = int(request.POST.get("year"))
+            try:
+                year = int(request.POST.get("year"))
+            except (TypeError, ValueError):
+                messages.error(
+                    request,
+                    "Please select a valid year."
+                )
+                return redirect("enter_marks")
 
             subject_id = request.POST.get("subject")
-
             component = request.POST.get("component")
 
-            subject = Subject.objects.get(
-                id=subject_id
+            if not subject_id:
+                messages.error(
+                    request,
+                    "Please select a subject."
+                )
+                return redirect("enter_marks")
+
+            if not component:
+                messages.error(
+                    request,
+                    "Please select a component."
+                )
+                return redirect("enter_marks")
+
+            try:
+                subject = Subject.objects.get(
+                    id=subject_id
+                )
+            except Subject.DoesNotExist:
+                messages.error(
+                    request,
+                    "Selected subject does not exist."
+                )
+                return redirect("enter_marks")
+
+            students = (
+                StudentProfile.objects
+                .filter(
+                    year=year,
+                    user__role="STUDENT",
+                    user__is_active=True,
+                )
+                .select_related("user")
+                .order_by("roll_number")
             )
 
-            students = StudentProfile.objects.filter(
-                year=year
-            ).select_related(
-                "user"
-            ).order_by(
-                "roll_number"
+            subjects = Subject.objects.all().order_by(
+                "year",
+                "name"
             )
 
             return render(
                 request,
                 "marks/enter_marks.html",
                 {
-                    "subjects": Subject.objects.all().order_by(
-                        "year",
-                        "name"
-                    ),
+                    "subjects": subjects,
                     "students": students,
+                    "components": Mark.COMPONENTS,
                     "selected_year": year,
                     "selected_subject": subject.id,
                     "selected_component": component,
                 }
             )
 
-        # =========================
+        # =================================================
         # SAVE MARKS
-        # =========================
+        # =================================================
 
         elif action == "save":
 
-            year = int(
-                request.POST.get("year")
-            )
+            try:
+                year = int(
+                    request.POST.get("year")
+                )
+            except (TypeError, ValueError):
+                messages.error(
+                    request,
+                    "Invalid year."
+                )
+                return redirect("enter_marks")
 
-            subject_id = request.POST.get(
-                "subject"
-            )
+            subject_id = request.POST.get("subject")
+            component = request.POST.get("component")
 
-            component = request.POST.get(
-                "component"
-            )
+            if not subject_id or not component:
+                messages.error(
+                    request,
+                    "Subject and component are required."
+                )
+                return redirect("enter_marks")
 
-            subject = Subject.objects.get(
-                id=subject_id
-            )
+            try:
+                subject = Subject.objects.get(
+                    id=subject_id
+                )
+            except Subject.DoesNotExist:
+                messages.error(
+                    request,
+                    "Selected subject does not exist."
+                )
+                return redirect("enter_marks")
 
             students = StudentProfile.objects.filter(
-                year=year
+                year=year,
+                user__role="STUDENT",
+                user__is_active=True,
             )
 
             for student in students:
@@ -93,20 +153,18 @@ def enter_marks(request):
                     f"marks_{student.id}"
                 )
 
-                if value != "":
+                # Skip empty marks
+                if value is None or value.strip() == "":
+                    continue
 
-                    Mark.objects.update_or_create(
-
-                        student=student,
-
-                        subject=subject,
-
-                        component=component,
-
-                        defaults={
-                            "marks": value
-                        }
-                    )
+                Mark.objects.update_or_create(
+                    student=student,
+                    subject=subject,
+                    component=component,
+                    defaults={
+                        "marks": value
+                    }
+                )
 
             messages.success(
                 request,
@@ -116,6 +174,10 @@ def enter_marks(request):
             return redirect(
                 "enter_marks"
             )
+
+    # =====================================================
+    # FIRST PAGE
+    # =====================================================
 
     subjects = Subject.objects.all().order_by(
         "year",
@@ -128,31 +190,5 @@ def enter_marks(request):
         {
             "subjects": subjects,
             "components": Mark.COMPONENTS,
-        }
-    )
-
-
-@login_required
-def student_marks(request):
-
-    student = StudentProfile.objects.get(
-        user=request.user
-    )
-
-    marks = Mark.objects.filter(
-        student=student
-    ).select_related(
-        "subject"
-    ).order_by(
-        "subject__name",
-        "component"
-    )
-
-    return render(
-        request,
-        "students/student_marks.html",
-        {
-            "student": student,
-            "marks": marks,
         }
     )

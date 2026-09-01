@@ -10,11 +10,11 @@ class User(AbstractUser):
         FACULTY = "FACULTY", "Faculty"
         STUDENT = "STUDENT", "Student"
 
-
     college_email = models.EmailField(
-        unique=True
+        unique=True,
+        blank=True,
+        null=True
     )
-
 
     role = models.CharField(
         max_length=20,
@@ -22,18 +22,15 @@ class User(AbstractUser):
         default=Role.STUDENT
     )
 
-
     is_approved = models.BooleanField(
         default=False
     )
-
 
     profile_photo = models.ImageField(
         upload_to="profiles/",
         blank=True,
         null=True
     )
-
 
     def __str__(self):
 

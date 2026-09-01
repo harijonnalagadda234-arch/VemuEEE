@@ -1,12 +1,16 @@
 from django.urls import path
-
-from .views import mark_attendance
-
+from . import views
 
 urlpatterns = [
     path(
+        "my-attendance/",
+        views.my_attendance,
+        name="my_attendance",
+    ),
+
+    path(
         "mark/",
-        mark_attendance,
-        name="mark_attendance"
+        views.mark_attendance,
+        name="mark_attendance",
     ),
 ]

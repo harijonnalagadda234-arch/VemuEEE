@@ -1,26 +1,160 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html>
+<head>
 
-{% block title %}
-Mark Attendance | VemuEEE
-{% endblock %}
+    <title>Mark Attendance | VemuEEE</title>
 
+    <style>
 
-{% block content %}
+        * {
+            box-sizing: border-box;
+        }
 
-<div class="card">
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
 
-    <h1>Mark Attendance</h1>
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
 
-    <p>
-        Select Year, Subject, Date and Period
-    </p>
+        .header {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .load-btn {
+            background: #2563eb;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .save-btn {
+            background: #16a34a;
+            color: white;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        th {
+            background: #f3f4f6;
+        }
+
+        .present {
+            color: #15803d;
+            font-weight: 600;
+        }
+
+        .absent {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .message {
+            padding: 12px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 800px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>Mark Attendance</h1>
+
+        <p>
+            Faculty Attendance Management
+        </p>
+
+    </div>
 
 
     {% if messages %}
 
         {% for message in messages %}
 
-            <div class="alert">
+            <div class="message">
                 {{ message }}
             </div>
 
@@ -29,193 +163,194 @@ Mark Attendance | VemuEEE
     {% endif %}
 
 
-    <!-- FILTER FORM -->
+    <!-- FILTER -->
 
-    <form method="post">
+    <div class="card">
 
-        {% csrf_token %}
+        <h2>Select Attendance Details</h2>
 
-        {{ form.as_p }}
+        <form method="post">
 
-        <input
-            type="hidden"
-            name="action"
-            value="load"
-        >
+            {% csrf_token %}
 
-        <button
-            type="submit"
-            class="btn"
-        >
-            Load Students
-        </button>
+            <input
+                type="hidden"
+                name="action"
+                value="load"
+            >
 
-    </form>
+            <div class="form-grid">
 
-</div>
+                <div>
+                    <label>Year</label>
+                    {{ form.year }}
+                </div>
 
+                <div>
+                    <label>Subject</label>
+                    {{ form.subject }}
+                </div>
 
-<!-- STUDENTS -->
+                <div>
+                    <label>Date</label>
+                    {{ form.date }}
+                </div>
 
-{% if students %}
+                <div>
+                    <label>Period</label>
+                    {{ form.period_number }}
+                </div>
 
-<div
-    class="card"
-    style="margin-top:25px;"
->
+            </div>
 
-    <h2>Student Attendance</h2>
+            <button
+                type="submit"
+                class="load-btn"
+            >
+                Load Students
+            </button>
 
+        </form>
 
-    <form method="post">
-
-        {% csrf_token %}
-
-
-        <input
-            type="hidden"
-            name="action"
-            value="save"
-        >
-
-
-        <input
-            type="hidden"
-            name="year"
-            value="{{ selected_year }}"
-        >
+    </div>
 
 
-        <input
-            type="hidden"
-            name="subject"
-            value="{{ selected_subject }}"
-        >
+    {% if students %}
+
+    <!-- STUDENTS -->
+
+    <div class="card">
+
+        <h2>Students</h2>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="action"
+                value="save"
+            >
+
+            <input
+                type="hidden"
+                name="year"
+                value="{{ selected_year }}"
+            >
+
+            <input
+                type="hidden"
+                name="subject"
+                value="{{ selected_subject }}"
+            >
+
+            <input
+                type="hidden"
+                name="date"
+                value="{{ selected_date|date:'Y-m-d' }}"
+            >
+
+            <input
+                type="hidden"
+                name="period_number"
+                value="{{ selected_period }}"
+            >
 
 
-        <input
-            type="hidden"
-            name="date"
-            value="{{ selected_date|date:'Y-m-d' }}"
-        >
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Roll Number</th>
+
+                        <th>Student Name</th>
+
+                        <th>Attendance</th>
+
+                    </tr>
+
+                </thead>
 
 
-        <input
-            type="hidden"
-            name="period_number"
-            value="{{ selected_period }}"
-        >
-
-
-        <table>
-
-            <thead>
-
-                <tr>
-
-                    <th>
-                        Roll Number
-                    </th>
-
-                    <th>
-                        Student Name
-                    </th>
-
-                    <th>
-                        Attendance
-                    </th>
-
-                </tr>
-
-            </thead>
-
-
-            <tbody>
+                <tbody>
 
                 {% for student in students %}
 
-                <tr>
+                    <tr>
 
-                    <td>
-                        {{ student.roll_number }}
-                    </td>
+                        <td>
+                            {{ student.roll_number }}
+                        </td>
 
+                        <td>
+                            {{ student.user.get_full_name|default:student.user.username }}
+                        </td>
 
-                    <td>
-                        {{ student.user.get_full_name }}
-                    </td>
+                        <td>
 
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="attendance_{{ student.id }}"
+                                    value="present"
+                                    checked
+                                >
+                                <span class="present">
+                                    Present
+                                </span>
+                            </label>
 
-                    <td>
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="attendance_{{ student.id }}"
+                                    value="absent"
+                                >
+                                <span class="absent">
+                                    Absent
+                                </span>
+                            </label>
 
-                        <label>
+                        </td>
 
-                            <input
-                                type="radio"
-                                name="attendance_{{ student.id }}"
-                                value="present"
-                                checked
-                            >
-
-                            Present
-
-                        </label>
-
-
-                        <label
-                            style="margin-left:20px;"
-                        >
-
-                            <input
-                                type="radio"
-                                name="attendance_{{ student.id }}"
-                                value="absent"
-                            >
-
-                            Absent
-
-                        </label>
-
-                    </td>
-
-                </tr>
-
+                    </tr>
 
                 {% empty %}
 
-                <tr>
-
-                    <td colspan="3">
-
-                        No approved students found
-                        for this year.
-
-                    </td>
-
-                </tr>
+                    <tr>
+                        <td colspan="3">
+                            No approved students found for this year.
+                        </td>
+                    </tr>
 
                 {% endfor %}
 
-            </tbody>
+                </tbody>
 
-        </table>
-
-
-        <br>
+            </table>
 
 
-        <button
-            type="submit"
-            class="btn"
-        >
-            Save Attendance
-        </button>
+            {% if students %}
 
-    </form>
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    Save Attendance
+                </button>
+
+            {% endif %}
+
+        </form>
+
+    </div>
+
+    {% endif %}
 
 </div>
 
-{% endif %}
-
-
-{% endblock %}
+</body>
+</html>
