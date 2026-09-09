@@ -17,12 +17,53 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='Mark',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('component', models.CharField(choices=[('MID1', 'Mid-1'), ('MID2', 'Mid-2'), ('ASSIGNMENT', 'Assignment'), ('LAB', 'Lab'), ('SEMESTER', 'Semester')], max_length=20)),
-                ('my_attendance.html', models.DecimalField(decimal_places=2, max_digits=6)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('student', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='students.studentprofile')),
-                ('subject', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='academics.subject')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID'
+                    )
+                ),
+                (
+                    'component',
+                    models.CharField(
+                        choices=[
+                            ('MID1', 'Mid-1'),
+                            ('MID2', 'Mid-2'),
+                            ('ASSIGNMENT', 'Assignment'),
+                            ('LAB', 'Lab'),
+                            ('SEMESTER', 'Semester'),
+                        ],
+                        max_length=20
+                    )
+                ),
+                (
+                    'marks',
+                    models.DecimalField(
+                        decimal_places=2,
+                        max_digits=6
+                    )
+                ),
+                (
+                    'updated_at',
+                    models.DateTimeField(auto_now=True)
+                ),
+                (
+                    'student',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to='students.studentprofile'
+                    )
+                ),
+                (
+                    'subject',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to='academics.subject'
+                    )
+                ),
             ],
         ),
     ]

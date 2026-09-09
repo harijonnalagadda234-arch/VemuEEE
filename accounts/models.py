@@ -10,11 +10,7 @@ class User(AbstractUser):
         FACULTY = "FACULTY", "Faculty"
         STUDENT = "STUDENT", "Student"
 
-    college_email = models.EmailField(
-        unique=True,
-        blank=True,
-        null=True
-    )
+    college_email = models.EmailField(unique=True, blank=True, null=True)
 
     role = models.CharField(
         max_length=20,

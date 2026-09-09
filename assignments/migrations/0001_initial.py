@@ -19,42 +19,174 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='Assignment',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('title', models.CharField(max_length=200)),
-                ('description', models.TextField(blank=True)),
-                ('year', models.PositiveSmallIntegerField()),
-                ('deadline', models.DateTimeField()),
-                ('max_marks', models.DecimalField(decimal_places=2, default=10, max_digits=6)),
-                ('reference_file', models.FileField(blank=True, null=True, upload_to='assignments/reference/')),
-                ('created_by', models.ForeignKey(null=True, on_delete=django.db.models.deletion.SET_NULL, to=settings.AUTH_USER_MODEL)),
-                ('subject', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='academics.subject')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID'
+                    )
+                ),
+                (
+                    'title',
+                    models.CharField(max_length=200)
+                ),
+                (
+                    'description',
+                    models.TextField(blank=True)
+                ),
+                (
+                    'year',
+                    models.PositiveSmallIntegerField()
+                ),
+                (
+                    'deadline',
+                    models.DateTimeField()
+                ),
+                (
+                    'max_marks',
+                    models.DecimalField(
+                        decimal_places=2,
+                        default=10,
+                        max_digits=6
+                    )
+                ),
+                (
+                    'reference_file',
+                    models.FileField(
+                        blank=True,
+                        null=True,
+                        upload_to='assignments/reference/'
+                    )
+                ),
+                (
+                    'created_by',
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        to=settings.AUTH_USER_MODEL
+                    )
+                ),
+                (
+                    'subject',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to='academics.subject'
+                    )
+                ),
             ],
         ),
+
         migrations.CreateModel(
             name='FacultyAddedAssignment',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('title', models.CharField(max_length=200)),
-                ('pdf_file', models.FileField(upload_to='assignments/faculty_added/')),
-                ('added_at', models.DateTimeField(auto_now_add=True)),
-                ('added_by', models.ForeignKey(null=True, on_delete=django.db.models.deletion.SET_NULL, to=settings.AUTH_USER_MODEL)),
-                ('student', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='students.studentprofile')),
-                ('subject', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='academics.subject')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID'
+                    )
+                ),
+                (
+                    'title',
+                    models.CharField(max_length=200)
+                ),
+                (
+                    'pdf_file',
+                    models.FileField(
+                        upload_to='assignments/faculty_added/'
+                    )
+                ),
+                (
+                    'added_at',
+                    models.DateTimeField(auto_now_add=True)
+                ),
+                (
+                    'added_by',
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        to=settings.AUTH_USER_MODEL
+                    )
+                ),
+                (
+                    'student',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to='students.studentprofile'
+                    )
+                ),
+                (
+                    'subject',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to='academics.subject'
+                    )
+                ),
             ],
         ),
+
         migrations.CreateModel(
             name='AssignmentSubmission',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('pdf_file', models.FileField(upload_to='assignments/submissions/')),
-                ('submitted_at', models.DateTimeField(auto_now_add=True)),
-                ('my_attendance.html', models.DecimalField(blank=True, decimal_places=2, max_digits=6, null=True)),
-                ('remarks', models.TextField(blank=True)),
-                ('assignment', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='submissions', to='assignments.assignment')),
-                ('student', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='students.studentprofile')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID'
+                    )
+                ),
+                (
+                    'pdf_file',
+                    models.FileField(
+                        upload_to='assignments/submissions/'
+                    )
+                ),
+                (
+                    'submitted_at',
+                    models.DateTimeField(auto_now_add=True)
+                ),
+                (
+                    'marks',
+                    models.DecimalField(
+                        blank=True,
+                        decimal_places=2,
+                        max_digits=6,
+                        null=True
+                    )
+                ),
+                (
+                    'remarks',
+                    models.TextField(blank=True)
+                ),
+                (
+                    'assignment',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name='submissions',
+                        to='assignments.assignment'
+                    )
+                ),
+                (
+                    'student',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to='students.studentprofile'
+                    )
+                ),
             ],
             options={
-                'constraints': [models.UniqueConstraint(fields=('assignment', 'student'), name='one_submission_per_assignment_student')],
+                'constraints': [
+                    models.UniqueConstraint(
+                        fields=('assignment', 'student'),
+                        name='one_submission_per_assignment_student'
+                    )
+                ],
             },
         ),
     ]
