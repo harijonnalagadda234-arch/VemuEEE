@@ -165,7 +165,7 @@ if os.getenv("DB_HOST"):
 
     DATABASES = {
         "default": {
-            "ENGINE": "django.db.backends.mysql",
+            "ENGINE": "django_tidb",
             "NAME": os.getenv("DB_NAME", "test"),
             "USER": os.getenv("DB_USER"),
             "PASSWORD": os.getenv("DB_PASSWORD", ""),
