@@ -22,10 +22,7 @@ load_dotenv(BASE_DIR / ".env")
 # SECRET KEY
 # =========================================================
 
-SECRET_KEY = os.getenv(
-    "SECRET_KEY",
-    "django-insecure-local-development-only",
-)
+SECRET_KEY = os.getenv("SECRET_KEY", "")
 
 
 # =========================================================
@@ -163,17 +160,30 @@ WSGI_APPLICATION = "config.wsgi.application"
 # DATABASE
 # =========================================================
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+if os.getenv("DB_HOST"):
+    import certifi
 
-import dj_database_url
-
-DATABASES = {
-    "default": dj_database_url.config(
-        default=f"sqlite:///{(BASE_DIR / 'db.sqlite3').as_posix()}",
-        conn_max_age=600,
-        ssl_require=bool(DATABASE_URL),
-    )
-}
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": os.getenv("DB_NAME", "test"),
+            "USER": os.getenv("DB_USER"),
+            "PASSWORD": os.getenv("DB_PASSWORD", ""),
+            "HOST": os.getenv("DB_HOST"),
+            "PORT": os.getenv("DB_PORT", "4000"),
+            "OPTIONS": {
+                "charset": "utf8mb4",
+                "ssl": {"ca": certifi.where()},
+            },
+        }
+    }
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 
 # =========================================================
@@ -241,7 +251,7 @@ USE_TZ = True
 
 MEDIA_URL = "/media/"
 
-# Uploads will not persist on Vercel; use external storage (Cloudinary/S3/Supabase) for file uploads.
+# Uploads do not persist on Vercel; use external storage (Cloudinary/S3/Supabase) for file uploads.
 MEDIA_ROOT = BASE_DIR / "media"
 
 

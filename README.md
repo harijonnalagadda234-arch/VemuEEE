@@ -1,6 +1,6 @@
 # VemuEEE
 
-Django student academic management system for Vemu Institute of Technology, Department of EEE. Local development uses SQLite; Vercel deployments use PostgreSQL.
+Django student academic management system for Vemu Institute of Technology, Department of EEE. Local development uses SQLite; Vercel deployments use TiDB Cloud.
 
 ## Included scope
 - Multiple Admins
@@ -26,7 +26,7 @@ Django student academic management system for Vemu Institute of Technology, Depa
 ## Local development
 1. Create and activate a virtual environment.
 2. Install dependencies with `pip install -r requirements.txt`.
-3. Copy `.env.example` to `.env`. Set `DATABASE_URL` empty to use SQLite locally, or replace it with your PostgreSQL URL; set a local `SECRET_KEY`.
+3. Copy `.env.example` to `.env`. Remove or comment out `DB_HOST` to use SQLite locally, or set the TiDB Cloud connection variables; set a local `SECRET_KEY`.
 4. Run `python manage.py migrate`, then `python manage.py createsuperuser`.
 5. Start the server with `python manage.py runserver`.
 
@@ -34,13 +34,17 @@ Django student academic management system for Vemu Institute of Technology, Depa
 Set these variables in the Vercel project settings:
 - `SECRET_KEY`: a unique, randomly generated secret.
 - `DEBUG`: `False`.
-- `DATABASE_URL`: the connection URL for your hosted PostgreSQL database.
+- `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`: TiDB Cloud connection details.
 - `ALLOWED_HOSTS`: `.vercel.app,localhost,127.0.0.1` (add any custom domains).
 
-The Vercel build command collects static files, and WhiteNoise serves them from the Python function. Apply database migrations before using the deployment:
+The Vercel static build collects static files, and WhiteNoise serves them from the Python function. Apply database migrations before using the deployment:
 
 ```powershell
-$env:DATABASE_URL = "your-hosted-postgresql-connection-url"
+$env:DB_HOST = "your-tidb-hostname"
+$env:DB_PORT = "4000"
+$env:DB_NAME = "your-database-name"
+$env:DB_USER = "your-tidb-username"
+$env:DB_PASSWORD = "your-tidb-password"
 python manage.py migrate
 ```
 

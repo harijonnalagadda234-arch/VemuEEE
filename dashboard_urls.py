@@ -215,10 +215,6 @@ def dashboard(request):
         }
 
 
-    # =====================================================
-    # RENDER
-    # =====================================================
-
     return render(
         request,
         "dashboard/home.html",
