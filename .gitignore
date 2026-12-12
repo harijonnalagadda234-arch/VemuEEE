@@ -13,3 +13,5 @@ media/*
 staticfiles/
 staticfiles_build/
 data.json
+
+.buildenv/
