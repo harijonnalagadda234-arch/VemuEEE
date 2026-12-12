@@ -24,7 +24,7 @@ load_dotenv(BASE_DIR / ".env")
 
 SECRET_KEY = os.getenv(
     "SECRET_KEY",
-    "django-insecure-vemueee-dev"
+    "django-insecure-local-development-only",
 )
 
 
@@ -32,37 +32,31 @@ SECRET_KEY = os.getenv(
 # DEBUG
 # =========================================================
 
-DEBUG = os.getenv(
-    "DEBUG",
-    "True"
-).lower() == "true"
+DEBUG = os.getenv("DEBUG", "False").strip().lower() in {
+    "true",
+    "1",
+    "yes",
+    "on",
+}
 
 
 # =========================================================
 # ALLOWED HOSTS
 # =========================================================
 
-ALLOWED_HOSTS = [
-    "127.0.0.1",
-    "localhost",
-]
-
-RENDER_HOST = os.getenv("RENDER_EXTERNAL_HOSTNAME")
-
-if RENDER_HOST:
-    ALLOWED_HOSTS.append(RENDER_HOST)
+ALLOWED_HOSTS = [".vercel.app", "localhost", "127.0.0.1"]
+ALLOWED_HOSTS.extend(
+    host.strip()
+    for host in os.getenv("ALLOWED_HOSTS", "").split(",")
+    if host.strip() and host.strip() not in ALLOWED_HOSTS
+)
 
 
 # =========================================================
 # CSRF TRUSTED ORIGINS
 # =========================================================
 
-CSRF_TRUSTED_ORIGINS = []
-
-RENDER_URL = os.getenv("RENDER_EXTERNAL_URL")
-
-if RENDER_URL:
-    CSRF_TRUSTED_ORIGINS.append(RENDER_URL)
+CSRF_TRUSTED_ORIGINS = ["https://*.vercel.app"]
 
 
 # =========================================================
@@ -103,7 +97,6 @@ MIDDLEWARE = [
 
     "django.middleware.security.SecurityMiddleware",
 
-    # WhiteNoise
     "whitenoise.middleware.WhiteNoiseMiddleware",
 
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -168,88 +161,19 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 # =========================================================
 # DATABASE
-#
-# LOCAL:
-#       MySQL
-#
-# RENDER:
-#       PostgreSQL
-#
-# Render automatically provides DATABASE_URL.
 # =========================================================
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
+import dj_database_url
 
-if DATABASE_URL:
-
-    # =====================================================
-    # RENDER - POSTGRESQL
-    # =====================================================
-
-    import dj_database_url
-
-    DATABASES = {
-
-        "default": dj_database_url.parse(
-
-            DATABASE_URL,
-
-            conn_max_age=600,
-
-            ssl_require=True,
-
-        )
-
-    }
-
-
-else:
-
-    # =====================================================
-    # LOCAL - MYSQL
-    # =====================================================
-
-    DATABASES = {
-
-        "default": {
-
-            "ENGINE": "django.db.backends.mysql",
-
-            "NAME": os.getenv(
-                "DB_NAME",
-                "vemueee"
-            ),
-
-            "USER": os.getenv(
-                "DB_USER",
-                "root"
-            ),
-
-            "PASSWORD": os.getenv(
-                "DB_PASSWORD",
-                ""
-            ),
-
-            "HOST": os.getenv(
-                "DB_HOST",
-                "127.0.0.1"
-            ),
-
-            "PORT": os.getenv(
-                "DB_PORT",
-                "3306"
-            ),
-
-            "OPTIONS": {
-
-                "charset": "utf8mb4",
-
-            },
-
-        }
-
-    }
+DATABASES = {
+    "default": dj_database_url.config(
+        default=f"sqlite:///{(BASE_DIR / 'db.sqlite3').as_posix()}",
+        conn_max_age=600,
+        ssl_require=bool(DATABASE_URL),
+    )
+}
 
 
 # =========================================================
@@ -317,6 +241,7 @@ USE_TZ = True
 
 MEDIA_URL = "/media/"
 
+# Uploads will not persist on Vercel; use external storage (Cloudinary/S3/Supabase) for file uploads.
 MEDIA_ROOT = BASE_DIR / "media"
 
 
@@ -326,13 +251,8 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 STATIC_URL = "/static/"
 
-STATICFILES_DIRS = [
-
-    BASE_DIR / "static",
-
-]
-
-STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_ROOT = BASE_DIR / "staticfiles_build" / "static"
+STATICFILES_DIRS = [BASE_DIR / "static"] if (BASE_DIR / "static").is_dir() else []
 
 
 # =========================================================
@@ -351,7 +271,7 @@ STORAGES = {
     "staticfiles": {
 
         "BACKEND":
-            "whitenoise.storage.CompressedManifestStaticFilesStorage",
+            "whitenoise.storage.CompressedStaticFilesStorage",
 
     },
 

@@ -1,6 +1,6 @@
 # VemuEEE
 
-Django + MySQL Student Academic Management System for Vemu Institute of Technology, Department of EEE.
+Django student academic management system for Vemu Institute of Technology, Department of EEE. Local development uses SQLite; Vercel deployments use PostgreSQL.
 
 ## Included scope
 - Multiple Admins
@@ -23,17 +23,25 @@ Django + MySQL Student Academic Management System for Vemu Institute of Technolo
 - Moderate responsive CSS
 - Notifications/email intentionally excluded
 
-## Setup in PyCharm
-1. Extract this ZIP.
-2. Open the extracted `VemuEEE` folder in PyCharm.
-3. Create/activate a virtual environment.
-4. Run `pip install -r requirements.txt`.
-5. Create MySQL database `vemueee`.
-6. Copy `.env.example` to `.env` and enter MySQL credentials.
-7. Run:
-   python manage.py makemigrations
-   python manage.py migrate
-   python manage.py createsuperuser
-   python manage.py runserver
+## Local development
+1. Create and activate a virtual environment.
+2. Install dependencies with `pip install -r requirements.txt`.
+3. Copy `.env.example` to `.env`. Set `DATABASE_URL` empty to use SQLite locally, or replace it with your PostgreSQL URL; set a local `SECRET_KEY`.
+4. Run `python manage.py migrate`, then `python manage.py createsuperuser`.
+5. Start the server with `python manage.py runserver`.
 
-The project is a runnable foundation. Domain modules are scaffolded for incremental implementation.
+## Deploy to Vercel
+Set these variables in the Vercel project settings:
+- `SECRET_KEY`: a unique, randomly generated secret.
+- `DEBUG`: `False`.
+- `DATABASE_URL`: the connection URL for your hosted PostgreSQL database.
+- `ALLOWED_HOSTS`: `.vercel.app,localhost,127.0.0.1` (add any custom domains).
+
+The Vercel build command collects static files, and WhiteNoise serves them from the Python function. Apply database migrations before using the deployment:
+
+```powershell
+$env:DATABASE_URL = "your-hosted-postgresql-connection-url"
+python manage.py migrate
+```
+
+Uploaded media files need persistent external storage; files written to a Vercel function's local filesystem are not durable.
