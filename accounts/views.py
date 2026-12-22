@@ -15,7 +15,19 @@ from .forms import (
 # STUDENT LOGIN
 # =========================================================
 
-class StudentLoginView(LoginView):
+class CampusSyncLoginView(LoginView):
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["login_form"] = context["form"]
+        if context["current_portal"] == "student":
+            context["registration_form"] = StudentRegistrationForm(
+                auto_id="registration_%s"
+            )
+        return context
+
+
+class StudentLoginView(CampusSyncLoginView):
 
     template_name = "accounts/student_login.html"
 
@@ -63,7 +75,7 @@ class StudentLoginView(LoginView):
 # FACULTY LOGIN
 # =========================================================
 
-class FacultyLoginView(LoginView):
+class FacultyLoginView(CampusSyncLoginView):
 
     template_name = "accounts/faculty_login.html"
 
@@ -111,7 +123,7 @@ class FacultyLoginView(LoginView):
 # ADMIN LOGIN
 # =========================================================
 
-class AdminLoginView(LoginView):
+class AdminLoginView(CampusSyncLoginView):
 
     template_name = "accounts/admin_login.html"
 
@@ -165,7 +177,8 @@ def register(request):
 
         form = StudentRegistrationForm(
             request.POST,
-            request.FILES
+            request.FILES,
+            auto_id="registration_%s",
         )
 
         if form.is_valid():
@@ -181,12 +194,15 @@ def register(request):
 
     else:
 
-        form = StudentRegistrationForm()
+        form = StudentRegistrationForm(auto_id="registration_%s")
 
     return render(
         request,
         "accounts/register.html",
         {
-            "form": form,
+            "auth_mode": "register",
+            "current_portal": "student",
+            "login_form": StudentLoginForm(request=request),
+            "registration_form": form,
         }
     )

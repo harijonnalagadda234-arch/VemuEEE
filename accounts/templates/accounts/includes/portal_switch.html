@@ -1,14 +1,28 @@
-<section class="portal-switch" aria-labelledby="portal-switch-title">
-    <h2 id="portal-switch-title">Switch to Another Portal</h2>
-    <div class="portal-switch-links">
+<nav class="auth-portal-switch" aria-label="Other login portals">
+    <div class="auth-portal-links">
         {% if current_portal != "student" %}
-            <a class="portal-switch-link" data-portal="student" href="{% url 'student_login' %}">Student Login</a>
+            <a class="auth-portal-link" data-portal="student" href="{% url 'student_login' %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M3 5.5c3.3-.7 6.3-.1 9 1.6v12.7c-2.7-1.7-5.7-2.3-9-1.6V5.5Zm18 0c-3.3-.7-6.3-.1-9 1.6v12.7c2.7-1.7 5.7-2.3 9-1.6V5.5Z"/>
+                </svg>
+                <span>Student Login</span>
+            </a>
         {% endif %}
         {% if current_portal != "faculty" %}
-            <a class="portal-switch-link" data-portal="faculty" href="{% url 'faculty_login' %}">Faculty Login</a>
+            <a class="auth-portal-link" data-portal="faculty" href="{% url 'faculty_login' %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m12 3 10 5-10 5L2 8l10-5Zm-7 8.4 7 3.5 7-3.5v4.7c-4 3.1-10 3.1-14 0v-4.7Zm14.5-1.5h2v6h-2v-6Z"/>
+                </svg>
+                <span>Faculty Login</span>
+            </a>
         {% endif %}
         {% if current_portal != "admin" %}
-            <a class="portal-switch-link" data-portal="admin" href="{% url 'admin_login' %}">Admin Login</a>
+            <a class="auth-portal-link" data-portal="admin" href="{% url 'admin_login' %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 2.5 4 5.6v5.8c0 4.9 3.2 9.1 8 11.1 4.8-2 8-6.2 8-11.1V5.6l-8-3.1Zm0 2.4 5.5 2.1v4.4c0 3.7-2.2 6.9-5.5 8.7-3.3-1.8-5.5-5-5.5-8.7V7l5.5-2.1Z"/>
+                </svg>
+                <span>Admin Login</span>
+            </a>
         {% endif %}
     </div>
-</section>
+</nav>

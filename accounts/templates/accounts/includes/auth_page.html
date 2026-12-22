@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sign in or create a student account for CampusSync, the Smart Campus Management System.">
+    <meta name="application-name" content="CampusSync">
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/campussync.svg' %}">
+    <link rel="stylesheet" href="{% static 'css/auth-split.css' %}">
+    <title>{{ page_title }}</title>
+</head>
+<body class="auth-page">
+    <main class="auth-main">
+        {% include "accounts/includes/split_auth.html" %}
+    </main>
+
+    <script src="{% static 'js/auth-split.js' %}" defer></script>
+</body>
+</html>

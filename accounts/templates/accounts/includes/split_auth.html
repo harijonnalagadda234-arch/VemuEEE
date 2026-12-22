@@ -1,0 +1,192 @@
+{% load static %}
+{% if current_portal == "faculty" %}
+    {% url "faculty_login" as portal_login_url %}
+{% elif current_portal == "admin" %}
+    {% url "admin_login" as portal_login_url %}
+{% else %}
+    {% url "student_login" as portal_login_url %}
+{% endif %}
+
+<div class="auth-shell{% if auth_mode == 'register' %} is-registering{% endif %}"
+     data-auth-shell
+     data-start-mode="{{ auth_mode|default:'login' }}">
+    <section class="auth-pane auth-login-pane"
+             data-login-pane
+             aria-labelledby="login-heading"
+             aria-hidden="{% if auth_mode == 'register' %}true{% else %}false{% endif %}"
+             {% if auth_mode == "register" %}inert{% endif %}>
+        <div class="auth-pane-content">
+            <div class="auth-role-icon" data-role-icon="{{ current_portal }}" aria-hidden="true">
+                {% if current_portal == "faculty" %}
+                    <svg viewBox="0 0 32 32" focusable="false">
+                        <circle cx="16" cy="10" r="5"/>
+                        <path d="M5 28c.8-6 4.7-9 11-9s10.2 3 11 9H5Z"/>
+                    </svg>
+                {% elif current_portal == "admin" %}
+                    <svg viewBox="0 0 32 32" focusable="false">
+                        <path d="M16 3 5.5 7v7.4c0 6.5 4.3 11.9 10.5 14.6 6.2-2.7 10.5-8.1 10.5-14.6V7L16 3Zm0 3.1 7.5 2.8v5.5c0 4.9-3 9.2-7.5 11.5-4.5-2.3-7.5-6.6-7.5-11.5V8.9L16 6.1Z"/>
+                        <path d="m13.7 16.4-2.2-2.2-1.6 1.6 3.8 3.8 7.1-7.1-1.6-1.6-5.5 5.5Z"/>
+                    </svg>
+                {% else %}
+                    <svg viewBox="0 0 32 32" focusable="false">
+                        <path d="M4 7.5c4.5-.9 8.5-.2 12 2.1v17c-3.5-2.3-7.5-3-12-2.1v-17Zm24 0c-4.5-.9-8.5-.2-12 2.1v17c3.5-2.3 7.5-3 12-2.1v-17Z"/>
+                        <path d="M7.5 12.2c2.3-.2 4.2.1 6 1v2.2c-1.8-.9-3.7-1.2-6-1v-2.2Zm17 0c-2.3-.2-4.2.1-6 1v2.2c1.8-.9 3.7-1.2 6-1v-2.2Z"/>
+                    </svg>
+                {% endif %}
+            </div>
+            <h1 id="login-heading">
+                {% if current_portal == "faculty" %}
+                    Faculty Login
+                {% elif current_portal == "admin" %}
+                    Admin Login
+                {% else %}
+                    Student Login
+                {% endif %}
+            </h1>
+            <p class="auth-intro">Welcome back to CampusSync.</p>
+
+            {% if messages %}
+                <div class="auth-messages" role="status">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if login_form.non_field_errors %}
+                <div class="auth-error" role="alert">{{ login_form.non_field_errors }}</div>
+            {% endif %}
+
+            <form method="post"
+                  action="{{ portal_login_url }}"
+                  class="auth-form"
+                  data-auth-form>
+                {% csrf_token %}
+                {% for field in login_form %}
+                    <div class="auth-field">
+                        {{ field.label_tag }}
+                        {% if field.name == "password" %}
+                            <div class="auth-password-control">
+                                {{ field }}
+                                <button class="auth-password-toggle"
+                                        type="button"
+                                        data-password-toggle
+                                        aria-label="Show password"
+                                        aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        <path d="M2.2 12s3.5-6 9.8-6 9.8 6 9.8 6-3.5 6-9.8 6-9.8-6-9.8-6Z"/>
+                                        <circle cx="12" cy="12" r="2.8"/>
+                                        <path class="auth-eye-slash" d="m4 4 16 16"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        {% else %}
+                            {{ field }}
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <p class="auth-field-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+                <input type="hidden" name="next" value="{{ next }}">
+                <button class="auth-submit" type="submit">Sign In</button>
+            </form>
+
+            {% if current_portal == "student" %}
+                <p class="auth-account-prompt">
+                    New to CampusSync?
+                    <a href="{% url 'register' %}" data-auth-mode="register">Create Student Account</a>
+                </p>
+            {% endif %}
+
+            {% include "accounts/includes/portal_switch.html" %}
+        </div>
+    </section>
+
+    {% if current_portal == "student" %}
+        <section class="auth-pane auth-register-pane"
+                 data-register-pane
+                 aria-labelledby="register-heading"
+                 aria-hidden="{% if auth_mode == 'register' %}false{% else %}true{% endif %}"
+                 {% if auth_mode != "register" %}inert{% endif %}>
+            <div class="auth-pane-content">
+                <p class="auth-eyebrow">Student Registration</p>
+                <h1 id="register-heading">Create Account</h1>
+                <p class="auth-intro">Join CampusSync and keep your campus life in sync.</p>
+
+                {% if registration_form.non_field_errors %}
+                    <div class="auth-error" role="alert">{{ registration_form.non_field_errors }}</div>
+                {% endif %}
+
+                <form method="post"
+                      action="{% url 'register' %}"
+                      enctype="multipart/form-data"
+                      class="auth-form registration-form"
+                      data-auth-form>
+                    {% csrf_token %}
+                    {% include "accounts/includes/registration_fields.html" with registration_form=registration_form %}
+                    <button class="auth-submit" type="submit">Create Student Account</button>
+                </form>
+
+                <p class="auth-account-prompt">
+                    Already have an account?
+                    <a href="{{ portal_login_url }}" data-auth-mode="login">Sign In</a>
+                </p>
+            </div>
+        </section>
+    {% endif %}
+
+    <aside class="auth-blue-panel" aria-label="CampusSync welcome">
+        <span class="auth-orb auth-orb-one" aria-hidden="true"></span>
+        <span class="auth-orb auth-orb-two" aria-hidden="true"></span>
+        <span class="auth-orb auth-orb-three" aria-hidden="true"></span>
+
+        <div class="auth-blue-copy auth-blue-login-copy">
+            <span class="auth-panel-brand">
+                <img class="auth-panel-logo" src="{% static 'img/campussync.svg' %}" alt="">
+                <span>CampusSync</span>
+            </span>
+            <p class="auth-panel-kicker">Your campus, connected</p>
+            <h2>WELCOME BACK!</h2>
+            <p class="auth-panel-tagline">Your Smart Campus Management System.</p>
+            <p class="auth-panel-description">
+                Manage your academic activities, attendance, assignments and campus information in one place.
+            </p>
+            <svg class="auth-campus-illustration"
+                 viewBox="0 0 340 190"
+                 role="img"
+                 aria-label="Graduation cap resting on a stack of books">
+                <ellipse cx="176" cy="170" rx="112" ry="12" fill="rgba(8, 39, 112, 0.18)"/>
+                <path d="M75 143h174l18 16H91l-16-16Z" fill="#dbeafe"/>
+                <path d="M75 143h174v9H84l-9-9Z" fill="#fff"/>
+                <path d="M96 124h152l17 16H88l8-16Z" fill="#93c5fd"/>
+                <path d="M96 124h152v8H92l4-8Z" fill="#eff6ff"/>
+                <path d="M114 105h130l13 15H102l12-15Z" fill="#f8fbff"/>
+                <path d="M114 105h130v7H108l6-7Z" fill="#bfdbfe"/>
+                <path d="m105 68 70-35 74 35-74 35-70-35Z" fill="#f8fbff"/>
+                <path d="m105 68 70 35v11l-70-36V68Z" fill="#bfdbfe"/>
+                <path d="m175 103 74-35v11l-74 35v-11Z" fill="#dbeafe"/>
+                <path d="M151 91v21c13 10 35 10 48 0V91l-24 12-24-12Z" fill="#fff"/>
+                <path d="M248 68v34" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="248" cy="106" r="6" fill="#fbbf24"/>
+                <circle cx="75" cy="88" r="4" fill="rgba(255,255,255,.72)"/>
+                <circle cx="267" cy="46" r="3" fill="rgba(255,255,255,.72)"/>
+                <path d="M55 108h13M61.5 101.5v13M274 124h10M279 119v10" stroke="rgba(255,255,255,.7)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        {% if current_portal == "student" %}
+            <div class="auth-blue-copy auth-blue-register-copy">
+                <span class="auth-panel-brand">
+                    <img class="auth-panel-logo" src="{% static 'img/campussync.svg' %}" alt="">
+                    <span>CampusSync</span>
+                </span>
+                <p class="auth-panel-kicker">A smarter campus experience</p>
+                <h2>HELLO, FRIEND!</h2>
+                <p class="auth-panel-tagline">Already have an account?</p>
+                <p class="auth-panel-description">Welcome back to CampusSync.</p>
+                <a class="auth-panel-button" href="{{ portal_login_url }}" data-auth-mode="login">Sign In</a>
+            </div>
+        {% endif %}
+    </aside>
+</div>
