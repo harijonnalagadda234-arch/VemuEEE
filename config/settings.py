@@ -1,7 +1,11 @@
 from pathlib import Path
 import os
 
+import pymysql
 from dotenv import load_dotenv
+
+
+pymysql.install_as_MySQLdb()
 
 
 # =========================================================
@@ -160,21 +164,28 @@ WSGI_APPLICATION = "config.wsgi.application"
 # DATABASE
 # =========================================================
 
-if os.getenv("DB_HOST"):
-    import certifi
+DB_HOST = os.getenv("DB_HOST", "").strip()
+
+if DB_HOST:
+    is_local_mysql = DB_HOST.lower() in {"localhost", "127.0.0.1", "::1"}
+    database_options = {"charset": "utf8mb4"}
+    if is_local_mysql:
+        database_engine = "django.db.backends.mysql"
+    else:
+        import certifi
+
+        database_engine = "django_tidb"
+        database_options["ssl"] = {"ca": certifi.where()}
 
     DATABASES = {
         "default": {
-            "ENGINE": "django_tidb",
+            "ENGINE": database_engine,
             "NAME": os.getenv("DB_NAME", "test"),
             "USER": os.getenv("DB_USER"),
             "PASSWORD": os.getenv("DB_PASSWORD", ""),
-            "HOST": os.getenv("DB_HOST"),
-            "PORT": os.getenv("DB_PORT", "4000"),
-            "OPTIONS": {
-                "charset": "utf8mb4",
-                "ssl": {"ca": certifi.where()},
-            },
+            "HOST": DB_HOST,
+            "PORT": os.getenv("DB_PORT", "3306" if is_local_mysql else "4000"),
+            "OPTIONS": database_options,
         }
     }
 else:

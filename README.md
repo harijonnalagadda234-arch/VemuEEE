@@ -28,7 +28,7 @@ CampusSync is a Django-based campus management platform for Vemu Institute of Te
 ## Local development
 1. Create and activate a virtual environment.
 2. Install dependencies with `pip install -r requirements.txt`.
-3. Copy `.env.example` to `.env`. Remove or comment out `DB_HOST` to use SQLite locally, or set the TiDB Cloud connection variables; set a local `SECRET_KEY`.
+3. Copy `.env.example` to `.env`. For local MySQL, set `DB_HOST=127.0.0.1` and `DB_PORT=3306`; loopback hosts use Django's MySQL backend. Remove or comment out `DB_HOST` to use SQLite, or set the TiDB Cloud connection variables for a remote TiDB database. Set a local `SECRET_KEY`.
 4. Run `python manage.py migrate`, then `python manage.py createsuperuser`.
 5. Start the server with `python manage.py runserver`.
 
