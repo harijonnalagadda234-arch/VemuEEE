@@ -1,6 +1,8 @@
-# VemuEEE
+# CampusSync
 
-Django student academic management system for Vemu Institute of Technology, Department of EEE. Local development uses SQLite; Vercel deployments use TiDB Cloud.
+**Smart Campus Management System**
+
+CampusSync is a Django-based campus management platform for Vemu Institute of Technology's EEE Department. Local development uses SQLite; Vercel deployments use TiDB Cloud.
 
 ## Included scope
 - Multiple Admins
@@ -21,7 +23,7 @@ Django student academic management system for Vemu Institute of Technology, Depa
 - Global search foundation
 - Excel report foundation
 - Moderate responsive CSS
-- Notifications/email intentionally excluded
+- In-app notifications; automated email notifications are not configured
 
 ## Local development
 1. Create and activate a virtual environment.

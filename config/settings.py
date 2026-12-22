@@ -70,7 +70,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
-    # VemuEEE Apps
+    # CampusSync apps
     "accounts",
     "students",
     "faculty",

@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Login | VemuEEE{% endblock %}
+{% block title %}Login | CampusSync{% endblock %}
 {% block content %}
 <div class="auth-card card">
   <div class="logo-mark">V</div>
   <h1>Welcome back</h1>
-  <p class="muted">Sign in to VemuEEE.</p>
+  <p class="muted">Sign in to CampusSync — Smart Campus Management System.</p>
   <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn full" type="submit">Login</button></form>
   <p class="center muted">New here? <a href="/accounts/register/">Create an account</a></p>
 </div>

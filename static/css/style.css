@@ -1,5 +1,5 @@
 /* =====================================================
-   VemuEEE - MAIN CSS
+   CampusSync - MAIN CSS
    ===================================================== */
 
 :root {
@@ -1287,12 +1287,61 @@ tr:hover td {
 
 }
 
+.brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.brand-mark {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #0f766e);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0;
+}
+
+.brand .brand-mark {
+    color: #ffffff;
+}
+
+.brand-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.brand-copy strong {
+    color: #172033;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.brand-copy small {
+    margin-top: 3px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
 
 .vemu-brand span {
 
     color:
         #2563eb;
 
+}
+
+.vemu-brand .brand-mark {
+    color: #ffffff;
 }
 
 
@@ -1881,6 +1930,23 @@ tr:hover td {
 
 
     /* NEW NAVBAR */
+
+    .brand-copy small {
+        display: none;
+    }
+
+    .brand-lockup {
+        gap: 8px;
+    }
+
+    .brand-mark {
+        width: 36px;
+        height: 36px;
+    }
+
+    .brand-copy strong {
+        font-size: 18px;
+    }
 
     .vemu-navbar {
 

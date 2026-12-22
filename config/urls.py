@@ -7,6 +7,11 @@ from django.conf.urls.static import static
 from .views import dashboard
 
 
+admin.site.site_header = "CampusSync Administration"
+admin.site.site_title = "CampusSync Admin"
+admin.site.index_title = "CampusSync Management Portal"
+
+
 urlpatterns = [
 
     path(

@@ -37,7 +37,7 @@ class CustomUserAdmin(UserAdmin):
 
     fieldsets = UserAdmin.fieldsets + (
         (
-            "VemuEEE Details",
+            "CampusSync Account Details",
             {
                 "fields": (
                     "college_email",
@@ -51,7 +51,7 @@ class CustomUserAdmin(UserAdmin):
 
     add_fieldsets = UserAdmin.add_fieldsets + (
         (
-            "VemuEEE Details",
+            "CampusSync Account Details",
             {
                 "fields": (
                     "college_email",

@@ -10,9 +10,15 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
+    <meta name="description"
+          content="CampusSync — Smart Campus Management System for academic, student, and campus operations.">
+    <meta name="application-name" content="CampusSync">
+    <meta name="theme-color" content="#172033">
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/campussync.svg' %}">
+
     <title>
         {% block title %}
-            VemuEEE
+            CampusSync
         {% endblock %}
     </title>
 
@@ -33,8 +39,12 @@
 
     <!-- BRAND -->
 
-    <a href="/" class="vemu-brand">
-        Vemu<span>EEE</span>
+    <a href="/" class="vemu-brand brand-lockup">
+        <span class="brand-mark" aria-hidden="true">CS</span>
+        <span class="brand-copy">
+            <strong>CampusSync</strong>
+            <small>Smart Campus Management System</small>
+        </span>
     </a>
 
 
@@ -305,7 +315,8 @@
 
 <footer class="footer">
 
-    VemuEEE • Vemu Institute of Technology
+    <strong>CampusSync</strong> — Smart Campus Management System<br>
+    <span>Vemu Institute of Technology • EEE</span>
 
 </footer>
 
