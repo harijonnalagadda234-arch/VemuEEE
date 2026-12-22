@@ -14,39 +14,13 @@
 
     <link rel="stylesheet"
           href="{% static 'css/style.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'css/login.css' %}">
 </head>
 
 <body>
 
-<!-- ================= NAVBAR ================= -->
-
-<nav class="navbar">
-
-    <a href="/" class="brand brand-lockup">
-        <span class="brand-mark" aria-hidden="true">CS</span>
-        <span class="brand-copy">
-            <strong>CampusSync</strong>
-            <small>Smart Campus Management System</small>
-        </span>
-    </a>
-
-    <div class="nav-links">
-
-        <a href="{% url 'student_login' %}">
-            Student Login
-        </a>
-
-        <a href="{% url 'faculty_login' %}">
-            Faculty Login
-        </a>
-
-        <a href="{% url 'admin_login' %}">
-            Admin Login
-        </a>
-
-    </div>
-
-</nav>
+{% include "accounts/includes/login_navbar.html" %}
 
 
 <!-- ================= LOGIN PAGE ================= -->
@@ -169,6 +143,8 @@
         </div>
 
     </div>
+
+    {% include "accounts/includes/portal_switch.html" %}
 
 </div>
 

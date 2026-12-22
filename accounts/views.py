@@ -23,6 +23,8 @@ class StudentLoginView(LoginView):
 
     redirect_authenticated_user = False
 
+    extra_context = {"current_portal": "student"}
+
     def form_valid(self, form):
 
         user = form.get_user()
@@ -69,6 +71,8 @@ class FacultyLoginView(LoginView):
 
     redirect_authenticated_user = False
 
+    extra_context = {"current_portal": "faculty"}
+
     def form_valid(self, form):
 
         user = form.get_user()
@@ -114,6 +118,8 @@ class AdminLoginView(LoginView):
     authentication_form = AdminLoginForm
 
     redirect_authenticated_user = False
+
+    extra_context = {"current_portal": "admin"}
 
     def form_valid(self, form):
 

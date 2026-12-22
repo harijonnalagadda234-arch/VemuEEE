@@ -1,0 +1,14 @@
+<section class="portal-switch" aria-labelledby="portal-switch-title">
+    <h2 id="portal-switch-title">Switch to Another Portal</h2>
+    <div class="portal-switch-links">
+        {% if current_portal != "student" %}
+            <a class="portal-switch-link" data-portal="student" href="{% url 'student_login' %}">Student Login</a>
+        {% endif %}
+        {% if current_portal != "faculty" %}
+            <a class="portal-switch-link" data-portal="faculty" href="{% url 'faculty_login' %}">Faculty Login</a>
+        {% endif %}
+        {% if current_portal != "admin" %}
+            <a class="portal-switch-link" data-portal="admin" href="{% url 'admin_login' %}">Admin Login</a>
+        {% endif %}
+    </div>
+</section>

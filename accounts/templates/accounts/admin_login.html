@@ -8,6 +8,7 @@
     <meta name="description" content="Administrator sign-in for CampusSync, the Smart Campus Management System.">
     <meta name="application-name" content="CampusSync">
     <link rel="icon" type="image/svg+xml" href="{% static 'img/campussync.svg' %}">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
 
     <title>Admin Login | CampusSync</title>
 
@@ -23,15 +24,13 @@
         body {
             min-height: 100vh;
             background: linear-gradient(135deg, #f5f3ff, #f8fafc);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 25px;
         }
 
         .login-container {
             width: 100%;
             max-width: 430px;
+            margin: 32px auto;
+            padding: 0 16px;
         }
 
         .login-card {
@@ -202,12 +201,14 @@
 
 <body>
 
+{% include "accounts/includes/login_navbar.html" %}
+
 <div class="login-container">
 
     <div class="login-card">
 
         <div class="logo">
-            CS
+            A
         </div>
 
         <h1 class="title">
@@ -215,8 +216,7 @@
         </h1>
 
         <p class="subtitle">
-            <strong>CampusSync</strong><br>
-            Smart Campus Management System · Administration Portal
+            Administration Portal
         </p>
 
         <div class="role-badge">
@@ -273,29 +273,9 @@
 
         </form>
 
-        <div class="other-login">
-
-            <div class="other-title">
-                Login as another role
-            </div>
-
-            <div class="role-buttons">
-
-                <a href="{% url 'student_login' %}"
-                   class="role-btn student-btn">
-                    Student Login
-                </a>
-
-                <a href="{% url 'faculty_login' %}"
-                   class="role-btn faculty-btn">
-                    Faculty Login
-                </a>
-
-            </div>
-
-        </div>
-
     </div>
+
+    {% include "accounts/includes/portal_switch.html" %}
 
     <div class="footer">
         © 2026 CampusSync • Administration Portal
